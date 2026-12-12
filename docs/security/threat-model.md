@@ -38,4 +38,4 @@ RLS/ownership, grants por coluna, `FORCE RLS`, constraints entre revisão/aula/i
 
 ## Controles materializados na Sprint 3
 
-Cliente PKCE oficial, callback sem detecção implícita de tokens, retorno interno normalizado, feature flag fechada, estados sem configuração, limpeza de cache no logout/troca de usuário, schemas explícitos e updates sem identificador/campos privilegiados. A auditoria identificou 20 funções `SECURITY DEFINER` e bloqueou `record_consent` por PD-002. Testes isolados cobrem esses controles de frontend; OAuth real, CSP final e RLS continuam riscos não homologados.
+Cliente PKCE oficial, callback sem detecção implícita de tokens, retorno interno normalizado, respostas neutras contra enumeração, feature flags fechadas, recuperação marcada, limpeza de cache no logout/troca de usuário, schemas explícitos e updates sem identificador/campos privilegiados. A migração 009 acrescenta uma função `SECURITY DEFINER` restrita para contato privado; `record_consent` permanece bloqueada até configuração oficial. Testes isolados cobrem esses controles de frontend; OAuth/SMTP reais, CSP final e RLS continuam riscos não homologados.

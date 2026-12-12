@@ -1,44 +1,38 @@
 # Arquitetura de autenticação
 
-## Estado e escopo
+## Escopo aprovado
 
-A Sprint 3 implementa a fronteira de aplicação para RF-001/RF-002/RF-004, sem declarar esses requisitos integralmente homologados. Google OAuth continua sujeito à PD-001; termos/privacidade e perfil público continuam bloqueados por PD-002/PD-003. Não há senha, JWT próprio, papel aluno/professor ou privilégio derivado de `user_metadata`.
+PD-001 aprova dois métodos no MVP: Google OAuth com PKCE e e-mail/senha, ambos exclusivamente pelo Supabase Auth e compartilhando `auth.users`, sessão, perfil, RLS e permissões. O telefone é contato privado configuravelmente obrigatório, nunca identificador de login. Senhas, hashes e tokens não pertencem às tabelas WolfLibre.
 
-O recurso é opt-in por instalação: `VITE_GOOGLE_AUTH_ENABLED=true` somente após configuração OAuth e documentos aplicáveis. Sem essa flag ou sem URL/chave publicável, a aplicação continua pública e exibe estado fechado de indisponibilidade.
+O recurso é opt-in por instalação. `VITE_AUTHENTICATION_ENABLED`, `VITE_GOOGLE_AUTH_ENABLED` e `VITE_PASSWORD_AUTH_ENABLED` controlam a interface, mas não substituem a configuração do provedor. Cadastro convencional também exige operador, contato, URLs e versões oficiais de termos/privacidade. Ausência de qualquer item falha fechada.
 
-## Fluxo
+## Fluxos
 
 ```mermaid
-sequenceDiagram
-  actor V as Visitante
-  participant SPA as React
-  participant SA as Supabase Auth
-  participant G as Google
-  participant DB as PostgreSQL/RLS
-  V->>SPA: Continuar com Google
-  SPA->>SA: signInWithOAuth(google, callback exato)
-  SA->>G: OAuth 2.0
-  G-->>SA: callback do projeto Supabase
-  SA-->>SPA: /auth/callback?code=...
-  SPA->>SA: exchangeCodeForSession(code) (PKCE)
-  SA-->>SPA: sessão
-  SA->>DB: trigger cria profile/settings mínimos
-  SPA->>DB: consulta perfil próprio sob RLS
+flowchart LR
+  V[Visitante] --> M{Método}
+  M -->|Google| O[signInWithOAuth + PKCE]
+  O --> C[callback e troca do code]
+  M -->|E-mail| S[signUp + confirmação]
+  S --> L[signInWithPassword]
+  C --> I[auth.users]
+  L --> I
+  I --> P[perfil público privado por padrão]
+  I --> D[dados cadastrais privados]
 ```
 
-O destino pós-login é guardado em `sessionStorage` e normalizado para caminho interno. A callback não aceita destino absoluto, não lê token manualmente e não registra tokens. `onAuthStateChange` e `getSession` centralizam restauração; o SDK cuida da renovação. Logout local limpa o cache privado do TanStack Query. Guardas de rota são UX; RLS/grants continuam sendo a autorização.
+Recuperação usa `resetPasswordForEmail`; `/reset-password` só aceita código PKCE válido ou uma sessão marcada localmente como recovery, chama `updateUser` e encerra a sessão. Reenvio usa `resend`. Respostas de cadastro, recuperação e reenvio são neutras para reduzir enumeração. Limites efetivos devem ser configurados no Supabase.
 
-## Componentes
+O SDK centraliza restauração, renovação, eventos e logout. Tokens não são copiados para armazenamento próprio nem logs. O destino pós-login é `sessionStorage` e aceita somente caminho interno. Guardas de rota são UX; RLS/grants autorizam dados.
 
-- `integrations/supabase/configuration.ts`: valida presença e protocolo da configuração pública;
-- `integrations/supabase/client.ts`: cliente único com PKCE, persistência e auto refresh;
-- `features/auth/services`: início OAuth, troca de código e retorno seguro;
-- `AuthProvider`: estados initializing/unauthenticated/authenticated/expired/unavailable/error, subscription e logout;
-- `ProtectedRoute`: falha fechada sem sessão/configuração;
-- `features/profile`: schemas Zod, formulários React Hook Form e operações explicitamente projetadas.
+## Identidades coincidentes
 
-Tipos de domínio usados pelo formulário não são apresentados como tipos gerados do banco. `database.types.ts` só poderá ser integrado após geração a partir de schema executado e validado.
+O projeto usa o [comportamento oficial de vinculação de identidades](https://supabase.com/docs/guides/auth/auth-identity-linking) do Supabase para identidades com o mesmo e-mail verificado. Não compara e-mails nem funde usuários por conta própria. Vinculação manual permanece fora do escopo; metadados OAuth/cadastro nunca concedem privilégios.
 
-## Operações de perfil
+## Perfil e privacidade
 
-O cliente lê apenas o próprio perfil/configuração. Updates projetam `username`, `display_name` e `bio`, ou `locale` e `theme`; nunca enviam `user_id`, e-mail, permissões ou campos gerenciados pelo servidor. Avatar/upload e mudança de `is_public` não estão disponíveis por PD-003/PD-004. A proteção efetiva depende das políticas RLS ainda não executadas dinamicamente.
+`profiles` contém somente campos candidatos à projeção pública e nasce com `is_public=false`. `user_private_profiles` contém nome completo e telefone, com RLS de próprio usuário e grants por coluna. E-mail permanece no Auth. O cliente seleciona colunas explicitamente. No MVP, `avatar_url` não tem grants e a interface deriva iniciais do nome usando tokens White Label; nenhuma foto Google é importada.
+
+## Estado de validação
+
+Serviços, formulários e sessões possuem testes isolados. Google, SMTP, confirmação real, operações reais de perfil, migração 009 e RLS com usuários distintos não estão homologados sem ambiente Supabase descartável/autorizado.

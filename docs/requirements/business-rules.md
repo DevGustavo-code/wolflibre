@@ -5,15 +5,15 @@ Regras **Confirmadas** decorrem do escopo fornecido; as demais exigem aprovaçã
 | ID | Regra | Requisitos | Estado |
 |---|---|---|---|
 | RN-001 | Uma conta pode aprender e criar; não há papéis rígidos de aluno/professor. | RF-001, RF-010 | Confirmado |
-| RN-002 | Operações sujeitas a termos exigem aceite da versão vigente. | RF-001, RF-005 | Proposto |
+| RN-002 | Operações sujeitas a termos exigem aceite explícito da versão vigente definida pela instalação. | RF-001, RF-005 | Confirmado |
 | RN-003 | Sessão inválida/expirada perde acesso privado imediatamente. | RF-002 | Confirmado |
-| RN-004 | O MVP pode usar Google exclusivamente, sujeito a PD-001; nenhuma senha Google é armazenada. | RF-001, RF-003 | Pendente de aprovação |
-| RN-005 | Recuperação não revela se um identificador possui conta. | RF-003 | Proposto |
-| RN-006 | E-mail, consentimentos, preferências privadas e progresso nunca integram perfil público. | RF-004, RF-028 | Confirmado |
+| RN-004 | O MVP oferece Google OAuth e e-mail/senha exclusivamente pelo Supabase Auth; telefone não autentica e nenhuma credencial é armazenada pelo WolfLibre. | RF-001, RF-003 | Confirmado |
+| RN-005 | Cadastro, reenvio e recuperação não revelam se um e-mail possui conta. | RF-003 | Confirmado |
+| RN-006 | E-mail, telefone, nome completo, consentimentos, preferências privadas e progresso nunca integram perfil público. | RF-004, RF-028 | Confirmado |
 | RN-007 | Cursos próprios/em andamento/concluídos e certificados são privados por padrão. | RF-004, RF-027 | Proposto |
-| RN-008 | Nome de exibição, foto e biografia só são públicos por configuração explícita. | RF-004, RF-028 | Pendente de aprovação |
+| RN-008 | Perfil é privado por padrão; somente nome de exibição, biografia e avatar por iniciais são públicos após opção explícita. | RF-004, RF-028 | Confirmado |
 | RN-009 | Perfil público usa identificador único não baseado em e-mail. | RF-004, RF-028 | Proposto |
-| RN-010 | Consentimento registra finalidade, versão e instante; retirada não apaga bases legítimas. | RF-005 | Pendente de aprovação |
+| RN-010 | Consentimento registra finalidade, versão e instante de modo append-only; nunca é presumido ou marcado automaticamente. | RF-005 | Confirmado |
 | RN-011 | Exclusão de conta exige reautenticação e confirmação dos efeitos. | RF-006 | Proposto |
 | RN-012 | Conteúdo/histórico com obrigação de retenção é anonimizado ou atribuído a conta removida, não destruído automaticamente. | RF-006 | Pendente de aprovação |
 | RN-013 | Catálogo público contém apenas cursos em estado Published e não ocultos pela moderação. | RF-007 | Confirmado |

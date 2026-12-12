@@ -2,7 +2,7 @@
 
 Crie manualmente projetos separados para desenvolvimento e produção. Em cada instalação, copie a URL e a chave **publicável** para `.env.local`; nunca exponha `service_role`. A página inicial funciona sem essas variáveis.
 
-O projeto remoto de desenvolvimento informado (`wolflibre-teste`) não foi vinculado nem acessado por esta implementação. Sua existência não autoriza `supabase link`, migrações, leitura de dados ou testes. Para autenticação, configure também `VITE_GOOGLE_AUTH_ENABLED=true` somente depois de cumprir [Google OAuth](google-oauth-setup.md), PD-001 e PD-002. Variáveis `VITE_` são públicas no JavaScript.
+O projeto remoto de desenvolvimento informado (`wolflibre-teste`) não foi vinculado nem acessado por esta implementação. Sua existência não autoriza `supabase link`, migrações, leitura de dados ou testes. Para autenticação convencional, habilite confirmação de e-mail, URLs exatas de `/verify-email` e `/reset-password`, SMTP e rate limits antes de ativar as flags; siga o [guia SMTP](smtp-setup.md). `VITE_PUBLIC_REGISTRATION_ENABLED` só pode ser `true` após operador, contato, documentos oficiais e registro confiável dos aceites estarem operacionais. Para Google, siga [Google OAuth](google-oauth-setup.md). Variáveis `VITE_` são públicas no JavaScript.
 
 Use a CLI fixada em `frontend` e trabalhe a partir da raiz:
 

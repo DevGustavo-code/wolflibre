@@ -1,6 +1,14 @@
 import { z } from 'zod';
 
 export const profileFormSchema = z.object({
+  fullName: z.string().trim().min(2, 'Informe seu nome completo.').max(160),
+  phone: z
+    .string()
+    .trim()
+    .refine(
+      (value) => value === '' || /^\+[1-9][0-9]{7,14}$/.test(value),
+      'Use o formato internacional, como +5511999999999.',
+    ),
   username: z
     .string()
     .trim()
@@ -13,6 +21,7 @@ export const profileFormSchema = z.object({
     .trim()
     .refine((value) => value === '' || value.length <= 80, 'Use no máximo 80 caracteres.'),
   bio: z.string().trim().max(500),
+  isPublic: z.boolean(),
 });
 
 export const settingsFormSchema = z.object({

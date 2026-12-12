@@ -1,8 +1,12 @@
 # Estratégia de Row Level Security
 
+## Identidade privada adicionada
+
+`user_private_profiles` usa `ENABLE/FORCE RLS`, FK 1:1 com `auth.users`, SELECT/UPDATE apenas quando `user_id = auth.uid()` e grants de update somente para `full_name`/`phone`. `anon` não recebe grant. `profiles.avatar_url` foi revogado de clientes no MVP; consultas públicas projetam somente campos permitidos de linhas `is_public=true`, derivando iniciais na interface. A migração e os testes negativos estão preparados, mas não homologados sem PostgreSQL com identidades distintas.
+
 ## Estado implementado
 
-As 22 tabelas físicas possuem `ENABLE/FORCE RLS`. Foram criadas 34 políticas e grants por coluna. `anon` lê somente categorias ativas, perfis públicos e conteúdo Published+visible; `authenticated` soma dados próprios/rascunhos próprios. Avaliações expõem somente colunas sem gabarito. Tentativas, respostas, certificação, certificados e auditoria não têm grants/policies de escrita para clientes. Permissões podem ser consultadas pelo próprio usuário, mas nunca autoatribuídas.
+As 23 tabelas físicas possuem `ENABLE/FORCE RLS`. A migração 009 acrescenta duas políticas às 34 anteriores e grants por coluna. `anon` lê somente categorias ativas, perfis públicos e conteúdo Published+visible; `authenticated` soma dados próprios/rascunhos próprios. Avaliações expõem somente colunas sem gabarito. Tentativas, respostas, certificação, certificados e auditoria não têm grants/policies de escrita para clientes. Permissões podem ser consultadas pelo próprio usuário, mas nunca autoatribuídas.
 
 Helpers ficam em `private`, usam `SECURITY DEFINER` apenas para evitar recursão de RLS, `search_path=''`, referências qualificadas, revokes e execução mínima. A segurança foi verificada estaticamente e tem pgTAP preparado; sem execução real, não é considerada comprovada.
 

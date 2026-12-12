@@ -2,11 +2,11 @@
 
 | ID | Requisito | Cenário Given/When/Then |
 |---|---|---|
-| CA-001 | RF-001 | **Dado** visitante e provedor configurado, **quando** conclui OAuth e aceita termos exigidos, **então** recebe sessão/perfil mínimo e retorna somente a URL interna validada; callback adulterado falha. |
+| CA-001 | RF-001 | **Dado** visitante e instalação configurada, **quando** conclui Google OAuth/PKCE ou cadastro por e-mail com confirmação, **então** ambos usam a mesma identidade, sessão e perfil; callback adulterado falha e nenhum metadado concede privilégio. |
 | CA-002 | RF-002 | Dada sessão válida, quando recarrega, então ela é restaurada; dada sessão expirada sem renovação, rota privada redireciona ao login e limpa estado. |
-| CA-003 | RF-003 | Dado provedor Google, quando solicita ajuda, então recebe orientação sem enumeração de conta; fluxo futuro por e-mail usa token temporário e resposta neutra. |
-| CA-004 | RF-004 | Dado perfil próprio, quando salva campos válidos, então somente campos permitidos mudam; outro usuário recebe negação e campos privados não aparecem publicamente. |
-| CA-005 | RF-005 | Dada versão vigente, quando aceita, então finalidade/versão/data são registradas uma vez; recusa bloqueia apenas a ação dependente. |
+| CA-003 | RF-003 | Dado e-mail informado, recuperação/reenvio retornam resposta neutra; somente sessão/token de recuperação válido redefine a senha do próprio usuário; link inválido/expirado falha. |
+| CA-004 | RF-004 | Dado perfil próprio, quando salva campos válidos, então somente campos permitidos mudam; perfil nasce privado, publicação é opt-in e nunca expõe nome completo, e-mail ou telefone; avatar contém iniciais. |
+| CA-005 | RF-005 | Dada versão oficial vigente, quando há aceite explícito, então finalidade/versão/data são registradas uma vez; documentos ausentes bloqueiam cadastro e nenhum aceite é automático. |
 | CA-006 | RF-006 | Dada sessão reautenticada, quando confirma exclusão, então solicitação auditada é criada e vínculos impedem cascata destrutiva. |
 | CA-007 | RF-007 | Dados cursos em estados variados, quando visitante busca/filtra/pagina, então somente publicados não ocultos aparecem, sem duplicação entre cursores. |
 | CA-008 | RF-008 | Dado curso publicado, quando abre slug, então vê todas as informações públicas; rascunho alheio retorna não encontrado. |

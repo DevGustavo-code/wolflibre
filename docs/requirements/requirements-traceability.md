@@ -16,7 +16,7 @@ Cada RF possui descrição completa, ao menos uma regra, um critério e cenário
 
 ## Evidência da Sprint 3
 
-RF-002/CA-002 possui implementação e testes isolados de restauração, expiração, eventos, logout, cache e guard. RF-001/CA-001 possui início OAuth/PKCE e callback seguro testados com mock somente na fronteira; CT-001 permanece pendente de Google/Supabase real e PD-001/PD-002. RF-004/CA-004 possui schema/formulário/serviço com projeção explícita, mas CT-005/CT-006 dependem de execução PostgreSQL/RLS. RF-005/RF-006 permanecem bloqueados e não foram apresentados como implementados.
+RF-001/CA-001 possui Google OAuth/PKCE preservado e e-mail/senha implementado com SDK; confirmação/duplicidade continuam neutras. RF-002/CA-002 possui testes isolados de restauração, expiração, logout e cache. RF-003/CA-003 possui recuperação, redefinição e reenvio, sem homologação SMTP. RF-004/CA-004 possui contato privado, opt-in público e avatar por iniciais; CT-005/CT-006 e a migração 009 dependem de PostgreSQL/RLS executável. RF-005 está confirmado, mas cadastro segue bloqueado até textos oficiais, operador e contato serem configurados. RF-006 permanece pendente.
 
 ## Cobertura não funcional
 

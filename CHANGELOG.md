@@ -20,6 +20,9 @@ Todas as mudanças relevantes serão documentadas aqui. O formato segue [Keep a 
 - Rotas funcionais de login, callback, perfil, configurações, termos e privacidade, com estado seguro sem Supabase.
 - Guias de Google OAuth, arquitetura de autenticação, segurança de sessão e auditoria das 20 funções `SECURITY DEFINER`.
 - Smoke E2E ampliado e geração de tipos PostgreSQL como artefato do Database CI.
+- Decisões PD-001–PD-004 aprovadas e refletidas em requisitos, regras, aceite, autorização e rastreabilidade.
+- Autenticação convencional por Supabase Auth: cadastro, confirmação/reenvio, login, recuperação e redefinição, preservando Google OAuth/PKCE.
+- Migração incremental de dados cadastrais privados, perfil público opt-in, avatar por iniciais e guia SMTP White Label.
 
 ### Corrigido
 
@@ -29,4 +32,4 @@ Todas as mudanças relevantes serão documentadas aqui. O formato segue [Keep a 
 
 - Operações bloqueadas por decisões pendentes permanecem sem grants ou funções públicas.
 - Gabaritos, tentativas, certificação, certificados e auditoria são negados por padrão aos clientes.
-- RPC de consentimento revogado de clientes enquanto PD-002 estiver pendente; retorno OAuth restrito à mesma origem e cache privado limpo no logout/troca de usuário.
+- RPC de consentimento permanece revogado até documentos oficiais; retorno OAuth/recovery usa callback exato, respostas sensíveis são neutras e cache privado é limpo no logout/troca de usuário.

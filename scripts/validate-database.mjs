@@ -9,7 +9,7 @@ const migrationFiles = fs
   .sort();
 const errors = [];
 
-if (migrationFiles.length !== 8) errors.push(`expected 8 migrations, found ${migrationFiles.length}`);
+if (migrationFiles.length !== 9) errors.push(`expected 9 migrations, found ${migrationFiles.length}`);
 
 const versions = migrationFiles.map((name) => name.slice(0, 14));
 if (new Set(versions).size !== versions.length) errors.push('duplicate migration timestamp');
@@ -22,7 +22,7 @@ const sql = migrationFiles
   .join('\n');
 
 const expectedTables = [
-  'profiles', 'user_settings', 'consent_records', 'categories', 'courses',
+  'profiles', 'user_settings', 'user_private_profiles', 'consent_records', 'categories', 'courses',
   'course_revisions', 'course_modules', 'lessons', 'lesson_resources', 'enrollments',
   'lesson_progress', 'assessments', 'assessment_questions', 'assessment_options',
   'assessment_attempts', 'assessment_answers', 'certification_requests',
@@ -55,8 +55,8 @@ for (const match of sql.matchAll(/create or replace function\s+([\w.]+)\([^]*?\$
 }
 
 const securityDefinerCount = (sql.match(/security definer/gi) ?? []).length;
-if (securityDefinerCount !== 20) {
-  errors.push(`expected 20 audited SECURITY DEFINER functions, found ${securityDefinerCount}`);
+if (securityDefinerCount !== 21) {
+  errors.push(`expected 21 audited SECURITY DEFINER functions, found ${securityDefinerCount}`);
 }
 if (!/revoke execute on function public\.record_consent\(text, text, text\) from authenticated/i.test(sql)) {
   errors.push('PD-002 consent RPC is executable by authenticated clients');

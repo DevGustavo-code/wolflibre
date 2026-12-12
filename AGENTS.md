@@ -14,6 +14,8 @@ Consulte `docs/` antes de implementar. Organize por feature, mantenha dependênc
 
 Identificadores RF, RNF, RN, CU, CA, CT e PD são permanentes: não reutilize nem renumere. Antes de implementar, confirme o estado do requisito e as decisões em `docs/project/pending-decisions.md`; uma proposta não é uma decisão aprovada. Mudanças de domínio devem atualizar rastreabilidade, testes e ADR quando aplicável.
 
+PD-001–PD-004 estão aprovadas: o MVP usa Google OAuth e e-mail/senha pelo Supabase Auth; cadastro exige configuração jurídica por instalação; perfil é privado por padrão com publicação voluntária somente de nome de exibição/biografia/iniciais; nome completo, e-mail e telefone são privados; não há foto/avatar externo no MVP.
+
 ## Segurança e dados
 
 Todo código é público. Nunca versione credenciais, dados pessoais, dumps ou chaves secretas/service_role no frontend. Variáveis `VITE_` são públicas. Valide entradas, autorize no servidor, aplique menor privilégio e RLS. Separe ambientes e jamais acesse produção ou execute migrações remotas sem autorização explícita.

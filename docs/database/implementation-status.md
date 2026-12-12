@@ -4,7 +4,7 @@ Persistência pronta não equivale a requisito funcional concluído. Nenhum RF f
 
 | Domínio | Tabelas | Requisitos | Estado real | Bloqueio |
 |---|---|---|---|---|
-| Identidade | `profiles`, `user_settings`, `consent_records` | RF-001–RF-005 | UI/sessão/perfil/preferências implementados e testados isoladamente; persistência/RLS não executada; consent RPC bloqueado | OAuth externo e DB real; PD-001/PD-002/PD-003 |
+| Identidade | `profiles`, `user_private_profiles`, `user_settings`, `consent_records` | RF-001–RF-005 | Google e e-mail/senha, sessão, contato privado, perfil opt-in/preferências implementados e testados isoladamente; persistência/RLS não executada; consent RPC bloqueado até textos oficiais | OAuth/SMTP externos e DB real |
 | Conteúdo | `categories`, `courses`, `course_revisions`, `course_modules`, `lessons`, `lesson_resources` | RF-007–RF-015 | Rascunhos próprios, leitura Published+visible e integridade estrutural | publicação e taxonomia: PD-005/PD-008/PD-016 |
 | Aprendizagem | `enrollments`, `lesson_progress` | RF-009, RF-016, RF-017 | Inscrição/progresso próprios e validação aula–revisão | não há publicação; conclusão: PD-007/PD-008 |
 | Avaliação | cinco tabelas | RF-018–RF-020 | Estrutura/constraints e leitura sem `is_correct`; escrita/tentativas/correção negadas | PD-009 |
@@ -14,16 +14,17 @@ Persistência pronta não equivale a requisito funcional concluído. Nenhum RF f
 
 ## Métricas estáticas
 
-Oito migrações, 22 tabelas, 108 constraints nomeadas, 32 índices, 21 funções (20 `SECURITY DEFINER`), 22 triggers e 34 políticas RLS. A oitava migração revoga `record_consent` de clientes. São métricas estáticas, não evidência de aplicação PostgreSQL.
+Nove migrações e 23 tabelas. A nona migração adiciona 2 constraints nomeadas, 1 função `SECURITY DEFINER`, 2 triggers e 2 políticas RLS às métricas anteriores, além dos grants/revokes por coluna. Os totais exatos são produzidos pelo validador estático; não constituem evidência de aplicação PostgreSQL.
 
-Validação estática passou com 53 asserções pgTAP preparadas. Docker/Podman continuam ausentes e não há PostgreSQL respondendo em `127.0.0.1:5432` ou `:54322`; por isso migrações, seed, lint SQL e RLS não foram executados. A página pública de GitHub Actions não pôde ser consultada neste ambiente, e nenhum commit/push foi criado para disparar o workflow. Geração/integração de `database.types.ts` permanece pendente; o Database CI agora prepara um artefato após sucesso real.
+Validação estática passou com 60 asserções pgTAP preparadas. Docker/Podman continuam ausentes e não há PostgreSQL respondendo em `127.0.0.1:5432` ou `:54322`; por isso migrações, seed, lint SQL e RLS não foram executados. A página pública de GitHub Actions não pôde ser consultada neste ambiente, e nenhum commit/push foi criado para disparar o workflow. Geração/integração de `database.types.ts` permanece pendente; o Database CI agora prepara um artefato após sucesso real.
 
 ## Evidência de identidade
 
 - Implementado/teste isolado: cliente opcional, PKCE, callback inválido, retorno seguro, estados de sessão, logout/cache, guards, schemas, formulários e tema.
 - E2E sem serviço externo: home, login indisponível, rota protegida fechada, termos e privacidade.
 - Pendente de integração: OAuth Google real, trigger Auth, leitura/update de perfil sob RLS e múltiplos usuários.
-- Bloqueado: cadastro público/consentimento (PD-002), perfil público (PD-003) e avatar (PD-004).
+- Confirmado/implementado isoladamente: cadastro por e-mail, recuperação, perfil privado/opt-in e avatar por iniciais (PD-001–PD-004).
+- Bloqueado por configuração externa: cadastro público e consentimento até operador, contato e textos versionados oficiais; Google/SMTP reais.
 
 ## Critérios de aceite da Sprint 3
 

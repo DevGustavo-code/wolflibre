@@ -2,7 +2,7 @@
 
 ## CU-001 — Primeiro acesso e autenticação
 
-**Atores:** visitante, Google, Supabase Auth. **Pré-condições:** provedor/termos configurados. **Fluxo:** iniciar OAuth → validar callback → aceitar termos → criar perfil mínimo → ir ao destino. **Exceções:** cancelamento, callback inválido, provedor indisponível. **Pós-condição:** sessão válida. **Requisitos:** RF-001, RF-005. **Estado:** Google exclusivo pendente.
+**Atores:** visitante, Google, SMTP, Supabase Auth. **Pré-condições:** método e documentos oficiais configurados. **Fluxos:** (a) Google OAuth → callback PKCE; ou (b) nome/e-mail/telefone configurável/senha → confirmação por e-mail → login. Ambos criam a mesma identidade/perfil e retornam somente a destino interno. **Exceções:** duplicidade recebe resposta neutra; credenciais inválidas, conta não confirmada, token expirado, cancelamento ou indisponibilidade não criam sessão. **Pós-condição:** sessão válida. **Requisitos:** RF-001, RF-003, RF-005. **Estado:** Confirmado; integração externa não homologada.
 
 ## CU-002 — Descobrir e inscrever-se em curso
 
@@ -42,7 +42,7 @@
 
 ## CU-011 — Gerenciar perfil e conta
 
-**Ator:** usuário. **Fluxo:** editar perfil/preferências → consultar áreas pessoais → solicitar exclusão. **Exceções:** validação, retenção, perfil privado. **Pós-condição:** minimização e escolhas aplicadas. **Requisitos:** RF-004, RF-006, RF-027, RF-028. **Estado:** Proposto.
+**Ator:** usuário. **Fluxo:** editar contato privado/perfil/preferências → optar por perfil público → consultar áreas pessoais → solicitar exclusão. **Exceções:** validação, retenção, perfil privado por padrão. **Pós-condição:** somente nome de exibição, biografia e iniciais podem ser públicos; contato continua privado. **Requisitos:** RF-004, RF-006, RF-027, RF-028. **Estado:** Confirmado para perfil; exclusão permanece pendente.
 
 ## CU-012 — Conceder permissão restrita
 

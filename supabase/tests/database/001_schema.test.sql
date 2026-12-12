@@ -5,6 +5,7 @@ select extensions.no_plan();
 
 select extensions.has_table('public', 'profiles', 'profiles exists');
 select extensions.has_table('public', 'user_settings', 'user_settings exists');
+select extensions.has_table('public', 'user_private_profiles', 'private registration profile exists');
 select extensions.has_table('public', 'consent_records', 'consent_records exists');
 select extensions.has_table('public', 'categories', 'categories exists');
 select extensions.has_table('public', 'courses', 'courses exists');
@@ -36,6 +37,13 @@ select extensions.ok(
 
 select extensions.col_is_pk('public', 'profiles', 'user_id', 'profile user_id is the primary key');
 select extensions.col_is_fk('public', 'profiles', 'user_id', 'profile references auth.users');
+select extensions.col_is_fk('public', 'user_private_profiles', 'user_id', 'private profile references auth.users');
+select extensions.is(
+  (select column_default from information_schema.columns
+    where table_schema = 'public' and table_name = 'profiles' and column_name = 'is_public'),
+  'false',
+  'PD-003: profiles are private by default'
+);
 select extensions.col_is_fk('public', 'courses', 'owner_id', 'course owner references auth.users');
 select extensions.col_is_fk('public', 'enrollments', 'course_revision_id', 'enrollment revision is constrained');
 select extensions.col_is_fk('public', 'lesson_progress', 'lesson_id', 'progress references a lesson');
@@ -53,7 +61,7 @@ select extensions.ok(
     where n.nspname = 'public'
       and c.relkind = 'r'
       and c.relname in (
-        'profiles', 'user_settings', 'consent_records', 'categories', 'courses',
+        'profiles', 'user_settings', 'user_private_profiles', 'consent_records', 'categories', 'courses',
         'course_revisions', 'course_modules', 'lessons', 'lesson_resources',
         'enrollments', 'lesson_progress', 'assessments', 'assessment_questions',
         'assessment_options', 'assessment_attempts', 'assessment_answers',
@@ -62,7 +70,7 @@ select extensions.ok(
       )
       and (not c.relrowsecurity or not c.relforcerowsecurity)
   ),
-  'RLS and FORCE RLS are enabled on all 22 application tables'
+  'RLS and FORCE RLS are enabled on all 23 application tables'
 );
 
 select extensions.ok(
@@ -74,12 +82,21 @@ select extensions.ok(
 );
 
 select extensions.ok(
+  not has_table_privilege('anon', 'public.user_private_profiles', 'select')
+  and has_column_privilege('authenticated', 'public.user_private_profiles', 'full_name', 'select')
+  and has_column_privilege('authenticated', 'public.user_private_profiles', 'phone', 'update')
+  and not has_column_privilege('anon', 'public.profiles', 'avatar_url', 'select')
+  and not has_column_privilege('authenticated', 'public.profiles', 'avatar_url', 'update'),
+  'PD-003/PD-004: private contact data and avatar URL remain protected'
+);
+
+select extensions.ok(
   not has_function_privilege(
     'authenticated',
     'public.record_consent(text,text,text)',
     'execute'
   ),
-  'RF-005/PD-002: consent recording remains blocked until legal documents are approved'
+  'RF-005/PD-002: consent recording remains blocked until official legal documents are configured'
 );
 
 select extensions.ok(

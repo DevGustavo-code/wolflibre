@@ -2,12 +2,12 @@
 
 Prioridades seguem MoSCoW. Em todos os fluxos, falhas de validação preservam dados seguros, exibem mensagem acessível e não ampliam autorização.
 
-## RF-001 — Autenticar com Google
+## RF-001 — Autenticar com Google ou e-mail e senha
 
-- **Descrição/objetivo:** iniciar uma conta ou sessão via Google usando Supabase Auth, reduzindo gestão de senhas. **Atores:** visitante, Google, Supabase Auth.
-- **Pré-condições:** provedor configurado; termos publicados. **Fluxo principal:** escolher entrar; redirecionar ao Google; validar callback/state; criar ou recuperar perfil mínimo; registrar aceite exigido; redirecionar ao destino seguro.
-- **Alternativos:** cancelamento, conta bloqueada, callback inválido ou provedor indisponível encerram sem sessão. **Pós-condições:** sessão válida e perfil associado a `auth.users`.
-- **Regras:** RN-001, RN-002, RN-004. **Aceite:** CA-001. **Prioridade:** Must Have. **Dependências:** Supabase Auth, termos, RF-005. **Status:** Pendente de aprovação.
+- **Descrição/objetivo:** criar conta ou sessão via Google OAuth/PKCE ou e-mail/senha, sempre pelo Supabase Auth e no mesmo modelo de identidade. **Atores:** visitante, Google, SMTP, Supabase Auth.
+- **Pré-condições:** instalação, método e documentos oficiais configurados. **Fluxo principal:** escolher método; no Google validar callback; no convencional validar nome completo, e-mail, telefone configurável, senha e confirmação; confirmar e-mail; criar perfil privado; entrar e redirecionar somente a destino interno.
+- **Alternativos:** credenciais inválidas, conta não confirmada, duplicidade, rate limit, cancelamento, callback inválido ou provedor indisponível encerram sem ampliar acesso e evitam enumeração. **Pós-condições:** sessão válida e perfil associado a `auth.users`; senha permanece exclusivamente no Supabase Auth.
+- **Regras:** RN-001, RN-002, RN-004. **Aceite:** CA-001. **Prioridade:** Must Have. **Dependências:** Supabase Auth, SMTP, termos, RF-005. **Status:** Confirmado.
 
 ## RF-002 — Encerrar e restaurar sessão
 
@@ -18,24 +18,24 @@ Prioridades seguem MoSCoW. Em todos os fluxos, falhas de validação preservam d
 
 ## RF-003 — Recuperar acesso
 
-- **Descrição/objetivo:** permitir recuperação compatível com os provedores habilitados. **Atores:** usuário, provedor de identidade.
-- **Pré-condições:** conta existente. **Fluxo principal:** explicar que a recuperação Google ocorre no Google; para futuro login por e-mail, solicitar link temporário sem revelar existência da conta.
+- **Descrição/objetivo:** recuperar senha convencional, reenviar confirmação e orientar recuperação Google sem revelar contas. **Atores:** usuário, Supabase Auth, SMTP, Google.
+- **Pré-condições:** e-mail convencional elegível ou conta Google. **Fluxo principal:** solicitar link temporário com resposta neutra; validar token/sessão de recovery; definir senha própria; encerrar a sessão de recuperação.
 - **Alternativos:** abuso recebe limitação; token expirado exige nova solicitação. **Pós-condições:** acesso recuperado ou orientação segura apresentada.
-- **Regras:** RN-004, RN-005. **Aceite:** CA-003. **Prioridade:** Should Have. **Dependências:** decisão PD-001. **Status:** Proposto.
+- **Regras:** RN-004, RN-005. **Aceite:** CA-003. **Prioridade:** Must Have. **Dependências:** Supabase Auth e SMTP. **Status:** Confirmado.
 
 ## RF-004 — Gerenciar perfil e privacidade
 
-- **Descrição/objetivo:** editar nome de exibição, foto, biografia, idioma, aparência e opções de exposição. **Atores:** usuário autenticado, visitante (leitura pública).
+- **Descrição/objetivo:** editar nome completo/telefone privados, nome de exibição, biografia, idioma, aparência e opção de perfil público; representar avatar por iniciais. **Atores:** usuário autenticado, visitante (leitura pública opt-in).
 - **Pré-condições:** perfil existente. **Fluxo principal:** carregar campos permitidos; validar; salvar somente colunas autorizadas; refletir preferências.
-- **Alternativos:** nome reservado, imagem inválida ou texto excedente é rejeitado. **Pós-condições:** perfil atualizado e dados privados não expostos.
-- **Regras:** RN-006 a RN-009. **Aceite:** CA-004. **Prioridade:** Must Have. **Dependências:** RF-001. **Status:** Proposto.
+- **Alternativos:** nome/telefone inválido ou texto excedente é rejeitado; falha parcial é informada. **Pós-condições:** perfil atualizado, privado por padrão; e-mail, telefone e nome completo nunca entram na projeção pública.
+- **Regras:** RN-006 a RN-009. **Aceite:** CA-004. **Prioridade:** Must Have. **Dependências:** RF-001. **Status:** Confirmado.
 
 ## RF-005 — Aceitar termos e registrar consentimentos
 
 - **Descrição/objetivo:** registrar versão, instante e finalidade dos aceites necessários. **Atores:** visitante/usuário.
 - **Pré-condições:** documentos versionados disponíveis. **Fluxo principal:** apresentar termos acessíveis; obter ação afirmativa; persistir versão e data; permitir consulta.
 - **Alternativos:** recusa impede apenas operações que exigem o aceite; nova versão solicita renovação quando aplicável. **Pós-condições:** evidência mínima registrada.
-- **Regras:** RN-002, RN-010. **Aceite:** CA-005. **Prioridade:** Must Have. **Dependências:** conteúdo jurídico aprovado. **Status:** Pendente de aprovação.
+- **Regras:** RN-002, RN-010. **Aceite:** CA-005. **Prioridade:** Must Have. **Dependências:** textos jurídicos, operador e contato configurados pela instalação (configuração externa pendente). **Status:** Confirmado.
 
 ## RF-006 — Solicitar exclusão da conta
 

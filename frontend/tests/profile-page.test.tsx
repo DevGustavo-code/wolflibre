@@ -16,7 +16,8 @@ describe('ProfilePage', () => {
       userId: '00000000-0000-4000-8000-000000000001',
       username: 'wolf_user',
       displayName: 'Wolf',
-      avatarUrl: null,
+      fullName: 'Wolf Example',
+      phone: '+5511999999999',
       bio: null,
       isPublic: false,
     });

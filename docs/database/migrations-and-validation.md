@@ -31,4 +31,4 @@ npm run types:database
 
 O script gera `database.types.ts` em arquivo temporário e só substitui o destino em caso de sucesso. Nenhum tipo foi fabricado manualmente; a geração está pendente porque não há banco local executável.
 
-Database CI gera o mesmo tipo após reset/lint/pgTAP e o disponibiliza como artefato `database-types` por sete dias. O artefato deve ser revisado e copiado conscientemente; nenhum workflow faz commit. A migração `008_identity_hardening` bloqueia `record_consent` enquanto PD-002 estiver pendente.
+Database CI gera o mesmo tipo após reset/lint/pgTAP e o disponibiliza como artefato `database-types` por sete dias. O artefato deve ser revisado e copiado conscientemente; nenhum workflow faz commit. A migração `008_identity_hardening` bloqueia `record_consent` até documentos oficiais e procedimento confiável estarem configurados; a migração 009 adiciona dados cadastrais privados sem reescrever histórico.

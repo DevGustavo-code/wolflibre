@@ -37,7 +37,7 @@ npm run dev
 
 As variáveis podem permanecer vazias para a página provisória. Variáveis `VITE_` são públicas no bundle.
 
-Para preparar autenticação, siga [Supabase](docs/deployment/supabase-setup.md) e [Google OAuth](docs/deployment/google-oauth-setup.md). Mantenha `VITE_GOOGLE_AUTH_ENABLED=false` até aprovação/configuração dos documentos e redirects da instalação. Não coloque Client Secret no frontend.
+Para preparar autenticação, siga [Supabase](docs/deployment/supabase-setup.md), [Google OAuth](docs/deployment/google-oauth-setup.md) e [SMTP](docs/deployment/smtp-setup.md). Mantenha as flags de autenticação desativadas até configurar provedor, redirects, operador, contato e documentos oficiais. Nunca coloque Client Secret ou senha SMTP no frontend.
 
 ## Validação
 
@@ -71,4 +71,4 @@ frontend/node_modules/.bin/supabase test db supabase/tests/database --workdir .
 
 Nenhum projeto remoto é necessário. Consulte [migrações e validação](docs/database/migrations-and-validation.md).
 
-**Status:** autenticação/sessão/perfil estão implementados e validados isoladamente, mas login Google real e operações de perfil no banco não foram homologados. Migrações/RLS ainda aguardam execução no Database CI ou stack descartável. Cadastro público e consentimentos permanecem bloqueados pelas decisões PD-001/PD-002/PD-003.
+**Status:** Google e e-mail/senha, confirmação/reenvio, recuperação, sessão, perfil privado/opt-in e avatar por iniciais estão implementados e validados isoladamente. Login real, entrega SMTP e operações de perfil/RLS não foram homologados. Migrações ainda aguardam execução em stack descartável/CI; cadastro público permanece fechado até a configuração jurídica e operacional de cada instalação.

@@ -29,3 +29,16 @@ Public Legal Routes Are Available
     Page Should Contain    nenhum aceite é registrado
     Go To    ${BASE_URL}/privacy
     Wait Until Page Contains    Privacidade
+
+Conventional Authentication Routes Fail Closed Safely
+    Open WolfLibre
+    Go To    ${BASE_URL}/register
+    Wait Until Page Contains    Criar conta
+    Page Should Contain    cadastro público permanece indisponível
+    Go To    ${BASE_URL}/forgot-password
+    Wait Until Page Contains    Recuperar acesso
+    Page Should Contain    Recuperação de senha indisponível
+    Go To    ${BASE_URL}/reset-password
+    Wait Until Page Contains    Link inválido ou expirado
+    Go To    ${BASE_URL}/verify-email
+    Wait Until Page Contains    Confirmar e-mail

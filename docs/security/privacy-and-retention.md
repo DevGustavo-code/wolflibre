@@ -22,7 +22,7 @@ Não solicitar documento, telefone, endereço, data de nascimento ou nome civil 
 
 ## Controles da Sprint 3
 
-E-mail permanece somente no Supabase Auth e não é consultado pelas telas de perfil. A UI permite nome de usuário, nome de exibição e biografia, mas não publica nem altera `is_public`; avatar aguarda PD-004. Termos/privacidade vêm da configuração White Label e exibem aviso provisório quando URL/versão estão ausentes. Nenhum aceite é registrado: o RPC foi bloqueado por migração incremental enquanto PD-002 estiver pendente. Cache privado é limpo no logout/troca de identidade.
+E-mail permanece no Supabase Auth. Nome completo e telefone ficam em `user_private_profiles`, acessível apenas pelo titular; telefone não autentica. `profiles` nasce privado e somente nome de exibição, biografia e avatar por iniciais podem compor a projeção pública após opt-in. `avatar_url` permanece sem grants no MVP e fotos Google não são importadas. Termos/privacidade vêm da configuração White Label; cadastro público falha fechado sem operador, contato, URLs e versões oficiais. A decisão PD-002 foi aprovada, mas os textos jurídicos não: nenhum aceite é automático e a gravação só pode ser reabilitada após a configuração oficial. Cache privado é limpo no logout/troca de identidade.
 
 ## Encerramento e portabilidade
 

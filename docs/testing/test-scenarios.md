@@ -1,5 +1,15 @@
 # Cenários de teste
 
+## Autenticação convencional e privacidade
+
+- **Cadastro válido (subcaso de CT-001):** com instalação/SMTP/documentos oficiais, dados válidos e aceites explícitos criam conta não privilegiada e solicitam confirmação.
+- **Validação cadastral (subcaso de CT-005):** nome, e-mail, telefone E.164, senha longa e confirmação inválidos são rejeitados.
+- **Enumeração e recovery (expansão de CT-004):** cadastro duplicado, recuperação e reenvio retornam mensagem neutra; somente código/sessão recovery válido permite `updateUser`.
+- **Contato/perfil (expansão de CT-005/CT-048):** anon e outro usuário não leem nome completo/telefone; o perfil nasce privado e, após opt-in, expõe apenas nome de exibição, biografia e iniciais.
+- **Identidade (subcaso de CT-001):** Google e senha com mesmo e-mail verificado seguem vinculação oficial, sem fusão própria nem privilégio por metadata.
+
+Os subcasos de integração exigem ambiente descartável e permanecem preparados, não homologados. Nenhum teste envia e-mail real a terceiros.
+
 Os IDs abaixo são ligados à [rastreabilidade](../requirements/requirements-traceability.md). “Nível” indica a camada principal, sem excluir outras.
 
 Na Sprint 2, CT-006, CT-007, CT-009, CT-011, CT-013, CT-018, CT-022, CT-027, CT-043, CT-045, CT-047, CT-048 e CT-050 possuem asserções de schema/RLS explicitamente rastreadas. Há também testes para revisão incompatível, emissão direta bloqueada e constraints. Estão **preparados, mas não executados** por ausência de Docker. Cenários que exigem publicação, tentativas/correção, certificação ou moderação permanecem pendentes.

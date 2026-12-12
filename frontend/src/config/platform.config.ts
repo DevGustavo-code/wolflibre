@@ -9,6 +9,8 @@ export interface PlatformConfig {
   institutionalLinks: ReadonlyArray<{ label: string; url: string }>;
   contact: { publicUrl: string | null };
   legalDocuments: {
+    operatorName: string | null;
+    contactUrl: string | null;
     termsUrl: string | null;
     termsVersion: string | null;
     privacyUrl: string | null;
@@ -28,6 +30,8 @@ export const platformConfig = {
   institutionalLinks: [],
   contact: { publicUrl: null },
   legalDocuments: {
+    operatorName: null,
+    contactUrl: null,
     termsUrl: null,
     termsVersion: null,
     privacyUrl: null,

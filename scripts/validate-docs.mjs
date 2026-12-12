@@ -69,8 +69,8 @@ for (const line of nonFunctional.split('\n').filter((value) => /^\| RNF-\d{3} \|
 const dictionary = contents.get(path.join(root, 'docs/database/data-dictionary.md'));
 const rls = contents.get(path.join(root, 'docs/database/rls-strategy.md'));
 const entities = [...dictionary.matchAll(/^\| `([a-z_]+)` \|/gm)].map((match) => match[1]);
-if (entities.length !== 24 || new Set(entities).size !== entities.length) {
-  errors.push(`entidades: esperado 24 únicas, encontrado ${entities.length}`);
+if (entities.length !== 25 || new Set(entities).size !== entities.length) {
+  errors.push(`entidades: esperado 25 únicas, encontrado ${entities.length}`);
 }
 for (const entity of entities) {
   if (!rls.includes(`\`${entity}\``)) errors.push(`entidade sem estratégia RLS explícita: ${entity}`);

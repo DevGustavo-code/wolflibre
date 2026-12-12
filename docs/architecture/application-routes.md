@@ -8,6 +8,10 @@ As rotas de identidade abaixo foram implementadas na Sprint 3; as demais continu
 | `/courses` | busca/filtros / `CourseCatalogPage` | público, query paginada | cards skeleton; sem resultados; retry; n/a |
 | `/courses/:slug` | detalhe / `CourseDetailsPage` | público se Published; preview separado | skeleton; não encontrado; indisponível; 404 sem vazamento |
 | `/login` | OAuth/termos / `LoginPage` **implementada** | público; Auth opt-in/termos pendentes | progresso; configuração ausente; erro neutro; autenticado volta a destino interno validado |
+| `/register` | cadastro por e-mail / `RegisterPage` **implementada** | público; Auth/SMTP/documentos oficiais | envio; bloqueio seguro; resposta neutra; sem configuração não cadastra |
+| `/forgot-password` | solicitar recuperação / `ForgotPasswordPage` **implementada** | público; Auth/SMTP | envio; n/a; resposta neutra; não enumera conta |
+| `/reset-password` | nova senha / `ResetPasswordPage` **implementada** | código ou sessão recovery | validação; n/a; expirado/inválido; sem recovery não exibe formulário |
+| `/verify-email` | confirmar/reenviar / `VerifyEmailPage` **implementada** | público; Auth/SMTP | validação/envio; n/a; resposta neutra; código inválido não cria sessão |
 | `/auth/callback` | troca de código PKCE / `AuthCallbackPage` **implementada** | público; callback exata | progresso; n/a; cancelamento/código inválido; nunca aceita destino externo |
 | `/learn/:courseId` | visão do curso / `LearningOverviewPage` | inscrição própria | skeleton; sem módulos; retry; login/inscrição |
 | `/learn/:courseId/:lessonId` | aula / `LessonPage` | inscrição própria e acesso vigente | skeleton; material vazio; vídeo indisponível; 403/404 neutro |

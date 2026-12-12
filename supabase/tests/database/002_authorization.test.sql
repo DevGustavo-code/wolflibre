@@ -17,6 +17,10 @@ update public.profiles set username = 'alice-dev', display_name = 'Alice fictíc
 where user_id = '00000000-0000-4000-8000-000000000001';
 update public.profiles set username = 'bob-dev', display_name = 'Bob fictício', is_public = false
 where user_id = '00000000-0000-4000-8000-000000000002';
+update public.user_private_profiles set full_name = 'Alice Privada', phone = '+15555550101'
+where user_id = '00000000-0000-4000-8000-000000000001';
+update public.user_private_profiles set full_name = 'Bob Privado', phone = '+15555550102'
+where user_id = '00000000-0000-4000-8000-000000000002';
 
 insert into public.categories (id, slug, name_i18n) values
   ('10000000-0000-4000-8000-000000000010', 'testes-locais', '{"pt-BR":"Testes locais"}');
@@ -55,12 +59,22 @@ insert into public.user_permissions (id, user_id, permission_key, granted_by, re
 set local role anon;
 select extensions.is((select count(*)::integer from public.courses), 1, 'CT-009/CT-011: anon sees published course, not draft');
 select extensions.is((select count(*)::integer from public.profiles), 1, 'CT-007/CT-048: anon sees only public profiles');
+select extensions.throws_ok(
+  $$select phone from public.user_private_profiles$$,
+  '42501', null, 'PD-003: anon cannot read private contact data'
+);
 reset role;
 
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
 select extensions.is((select count(*)::integer from public.courses), 2, 'CT-013: owner sees own draft and public course');
 select extensions.is((select count(*)::integer from public.enrollments), 1, 'CT-022/CT-047: Alice sees only her enrollment');
+select extensions.is((select count(*)::integer from public.user_private_profiles), 1, 'PD-003: Alice sees only her private profile');
+select extensions.is_empty(
+  $$update public.user_private_profiles set phone = '+15555550999'
+    where user_id = '00000000-0000-4000-8000-000000000002' returning user_id$$,
+  'PD-003: Alice cannot update Bob private contact data'
+);
 select extensions.is_empty(
   $$update public.profiles set bio = 'Biografia fictícia'
     where user_id = '00000000-0000-4000-8000-000000000002' returning user_id$$,
@@ -91,7 +105,7 @@ select extensions.throws_ok(
 );
 select extensions.throws_ok(
   $$select public.record_consent('terms', 'unapproved', 'accepted')$$,
-  '42501', null, 'RF-005/PD-002: client cannot fabricate consent while documents are unapproved'
+  '42501', null, 'RF-005/PD-002: client cannot fabricate consent while official documents are unconfigured'
 );
 reset role;
 

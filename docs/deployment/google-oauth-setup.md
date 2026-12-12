@@ -1,5 +1,7 @@
 # Configuração do Google OAuth
 
+Google é uma das duas alternativas do MVP; e-mail/senha continua disponível quando configurado. Para o mesmo e-mail verificado, preserve a [vinculação oficial de identidades do Supabase](https://supabase.com/docs/guides/auth/auth-identity-linking): não implemente busca por e-mail, fusão de usuários ou associação manual no frontend. Foto e demais metadados Google não tornam o perfil público, não definem o avatar do MVP e nunca concedem permissões.
+
 Guia operacional para o responsável por cada instalação. Não envie Client Secret, senha do banco ou chave privada por chat, issue ou repositório. Consulte também a documentação oficial do [Google no Supabase](https://supabase.com/docs/guides/auth/social-sign-in/auth-google) e de [URLs de redirecionamento](https://supabase.com/docs/guides/auth/redirect-urls), verificadas em 12/12/2026.
 
 ## Pré-condições de governança

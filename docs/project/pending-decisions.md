@@ -1,15 +1,22 @@
-# Decisões pendentes
+# Decisões de negócio
 
 Somente o responsável/governança competente pode transformar estes itens em Confirmado. Registrar decisão, data, participantes autorizados e documentos impactados; não apagar o histórico.
 
-**Impacto das Sprints 2–3:** PD-008/PD-009/PD-010–PD-015 mantêm publicação material, tentativas/correção, certificação/emissão e bootstrap sem API pública. PD-020 impediu `reports`/`moderation_actions`. PD-001 mantém Google como opt-in; PD-002 mantém cadastro público e registro de consentimento bloqueados; PD-003/PD-004 mantêm perfil privado e avatar sem edição. Nenhuma decisão foi marcada como aprovada.
+## Decisões aprovadas em 2026-12-12
+
+| ID | Decisão aprovada | Impacto |
+|---|---|---|
+| PD-001 | O MVP oferece Google OAuth e e-mail/senha pelo Supabase Auth. Inclui confirmação, recuperação, redefinição e reenvio; telefone não autentica e sua obrigatoriedade é configurável. | RF-001–RF-003; migração 009; UI de autenticação |
+| PD-002 | Cada instalação define operador, contato, termos e privacidade versionados. Cadastro público falha fechado enquanto isso não estiver configurado; textos jurídicos não foram aprovados por esta decisão. | RF-005; configuração White Label; SMTP |
+| PD-003 | Perfil privado por padrão; usuário pode publicar voluntariamente somente nome de exibição, biografia e avatar. E-mail, telefone e nome completo são privados. | RF-004; RLS e projeções de API |
+| PD-004 | O MVP usa avatar local por iniciais e tokens White Label, sem foto, importação Google ou bucket. | UI de perfil; `avatar_url` sem grants no MVP |
+
+## Decisões ainda pendentes
+
+**Impacto:** PD-008/PD-009/PD-010–PD-015 mantêm publicação material, tentativas/correção, certificação/emissão e bootstrap sem API pública. PD-020 impediu `reports`/`moderation_actions`.
 
 | ID | Decisão necessária | Recomendação atual | Bloqueia |
 |---|---|---|---|
-| PD-001 | Google exclusivo no MVP? | Simplicidade favorece Google, mas manter caminho futuro magic link por acessibilidade/independência. | Auth Sprint 3 |
-| PD-002 | Versão/texto/base dos termos e privacidade | Definir operador e revisão jurídica antes de cadastro. | RF-005 |
-| PD-003 | Campos públicos por padrão | Privado por padrão, opt-in granular. | Perfis |
-| PD-004 | Formatos/tamanho de avatar/capa | WebP/PNG/JPEG otimizados; números após cotas/UX. | Storage |
 | PD-005 | Níveis/categorias oficiais | Vocabulário pequeno governado, não livre no MVP. | Catálogo |
 | PD-006 | Cancelamento/reinscrição | Preservar progresso e reativar. | Inscrições |
 | PD-007 | Acesso após Unpublish | Manter para inscritos na revisão, exceto segurança/direitos. | Cursos/aprendizagem |

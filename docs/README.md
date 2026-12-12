@@ -6,7 +6,7 @@ Este índice é a entrada oficial da documentação. Estados usados: **Confirmad
 
 - [Proposta](project/project-proposal.md), [escopo](project/project-scope.md) e [princípios](project/project-principles.md)
 - [Backlog de desenvolvimento](project/development-backlog.md)
-- [Decisões pendentes](project/pending-decisions.md)
+- [Decisões aprovadas e pendentes](project/pending-decisions.md)
 
 ## Requisitos
 
@@ -27,6 +27,6 @@ Este índice é a entrada oficial da documentação. Estados usados: **Confirmad
 
 - [Certificação](governance/certification-policy.md), [moderação](governance/moderation-policy.md) e [licenciamento de conteúdo](governance/content-licensing.md)
 - [Plano de testes](testing/test-plan.md) e [cenários](testing/test-scenarios.md)
-- [Supabase](deployment/supabase-setup.md), [Google OAuth](deployment/google-oauth-setup.md), [operação sustentável](deployment/sustainable-operation.md) e [backup/recuperação](deployment/backup-recovery.md)
+- [Supabase](deployment/supabase-setup.md), [Google OAuth](deployment/google-oauth-setup.md), [SMTP](deployment/smtp-setup.md), [operação sustentável](deployment/sustainable-operation.md) e [backup/recuperação](deployment/backup-recovery.md)
 
 Os documentos desta Sprint 1 são especificação; não indicam funcionalidade implementada. Decisões propostas só se tornam confirmadas após registro explícito em [decisões pendentes](project/pending-decisions.md) e, quando arquiteturais, em ADR.

@@ -2,11 +2,12 @@
 
 Todos os registros usam `created_at timestamptz not null default now()` e, se mutáveis, `updated_at`. `uuid PK default gen_random_uuid()` é omitido da coluna de atributos. Limites implementados nesta Sprint são defensivos e revisáveis por nova migração após PD-016.
 
-**Estado:** as primeiras 22 entidades da tabela foram implementadas. `reports` e `moderation_actions` permanecem somente propostas por PD-020. Avaliações, certificação, permissões privilegiadas e auditoria existem estruturalmente, mas não possuem APIs de escrita para clientes.
+**Estado:** 23 entidades foram implementadas, incluindo a separação incremental de dados cadastrais privados. `reports` e `moderation_actions` permanecem somente propostas por PD-020. Avaliações, certificação, permissões privilegiadas e auditoria existem estruturalmente, mas não possuem APIs de escrita para clientes.
 
 | Entidade | Finalidade e atributos principais | Chaves, constraints e índices | Relações, exclusão, privacidade, RLS e ciclo de vida |
 |---|---|---|---|
 | `profiles` | Extensão de Auth: `user_id uuid PK`, `username citext`, `display_name text`, `avatar_url text?`, `bio text?`, `is_public bool=false`, `deleted_at timestamptz?`. | FK Auth; username único case-insensitive; formato/tamanho. | 1:1 usuário. RESTRICT/anônimo. **Pessoal público/privado**; leitura projeta campos públicos, update próprio. Active→Deleted/anonymized. |
+| `user_private_profiles` | Contato cadastral: `user_id uuid PK`, `full_name text?`, `phone text?`, timestamps. | FK Auth CASCADE; nome 2–160; telefone E.164 quando presente. | 1:1 usuário. **Pessoal privado**; somente próprio lê/atualiza colunas permitidas. Criado por trigger; nunca integra consulta pública. |
 | `user_settings` | `user_id uuid PK`, `locale text='pt-BR'`, `theme text='system'`, `privacy jsonb` limitado. | FK Auth; checks locale/theme. | 1:1. Remoção com conta após retenção. **Privado**; somente próprio. |
 | `consent_records` | `id`, `user_id`, `purpose text`, `document_version text`, `action text`, `occurred_at timestamptz`, `metadata jsonb`. | FK usuário; check accept/withdraw; índice `(user_id,purpose,occurred_at desc)`. | 1:N append-only. **Pessoal restrito**; próprio lê, função grava; retenção jurídica pendente. |
 | `categories` | `id`, `parent_id?`, `slug citext`, `name_i18n jsonb`, `is_active bool=true`, `position int`. | FK self RESTRICT; slug único; position ≥0; validação i18n. | árvore rasa proposta; não excluir se usada. **Público**; público lê ativas, processo governa. |

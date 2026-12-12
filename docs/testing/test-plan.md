@@ -1,5 +1,9 @@
 # Plano de testes
 
+## Autenticação aprovada
+
+Testes unitários cobrem schemas de nome/e-mail/telefone/senha/confirmação, serviços oficiais do SDK, respostas neutras, OAuth preservado e iniciais. Componentes cobrem indisponibilidade e perfil próprio. O E2E sem serviços externos cobre rotas públicas e falha fechada. Homologação exige Supabase descartável com confirmação local/capturador de e-mail, dois usuários sintéticos e execução da migração 009/RLS; mocks não homologam autenticação, SMTP nem vinculação de identidades.
+
 ## Níveis e responsabilidades
 
 - **Unitário:** parsers YouTube, schemas, cálculos, estados e funções puras.
@@ -33,7 +37,7 @@ Metas de cobertura numérica são PD-019; o gate é cobertura de comportamento/r
 
 ## Implementação da Sprint 2
 
-Foram preparadas 53 asserções pgTAP em dois arquivos: schema/constraints/grants e autorização com roles/claims distintas. Elas cobrem rascunhos, perfis, ownership, mass assignment, progresso cruzado, revisão incompatível, autoelevação, separação C/M, emissão direta, consentimento bloqueado e auditoria. O workflow `Database CI` executará start, reset, lint e pgTAP sem segredos ou banco remoto.
+Foram preparadas 60 asserções pgTAP em dois arquivos: schema/constraints/grants e autorização com roles/claims distintas. Elas cobrem rascunhos, perfil privado por padrão, contato privado, ownership, mass assignment, progresso cruzado, revisão incompatível, autoelevação, separação C/M, emissão direta, consentimento bloqueado e auditoria. O workflow `Database CI` executará start, reset, lint e pgTAP sem segredos ou banco remoto.
 
 **Estado:** verificação estática aprovada; pgTAP e migrações não executados localmente por ausência de Docker. Nenhuma segurança RLS é declarada comprovada até o workflow ou uma stack local passar.
 
@@ -43,4 +47,4 @@ Em 12/12/2026, com Node.js 24.24.0 e NPM 11.21.3, passaram `npm ci`, lint, typec
 
 Na Sprint 3, a suíte foi ampliada para configuração Supabase, OAuth/redirect, sessão, guards, perfil, preferências e callback. O CI ganhou validação documental e smoke headless sem credenciais; Database CI gera tipos somente após reset/lint/pgTAP. Login Google real e consultas RLS não pertencem aos testes isolados.
 
-Resultado local final em 12/12/2026: 12 arquivos/26 testes Vitest aprovados e 4/4 cenários Robot Framework aprovados com Chromium/ChromeDriver 158 headless (home, login indisponível, rota protegida fechada e documentos públicos). O build passou com aviso de chunk principal de 757,43 kB minificado; code splitting deve ser avaliado sem mascarar o limite.
+Resultado local após PD-001–PD-004 em 12/12/2026: 14 arquivos/39 testes Vitest aprovados e 5/5 cenários Robot Framework aprovados com Chromium/ChromeDriver 158 headless (incluindo rotas convencionais em falha fechada). O build passou com aviso de chunk principal de 774,46 kB minificado; code splitting deve ser avaliado sem mascarar o limite.
