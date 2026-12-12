@@ -1,0 +1,32 @@
+# Plano de testes
+
+## Níveis e responsabilidades
+
+- **Unitário:** parsers YouTube, schemas, cálculos, estados e funções puras.
+- **Componente:** formulários/estados/teclado/i18n com React Testing Library.
+- **Integração:** Auth, queries, funções e contratos com ambiente isolado.
+- **Banco/RLS:** pgTAP ou SQL transacional com anon, usuários A/B, P, C, M e processo; obrigatório antes de migração remota.
+- **E2E:** jornadas críticas em viewport móvel/desktop, sem produção.
+- **Acessibilidade:** axe automatizado e revisão manual de teclado, foco, leitor de tela e contraste.
+- **Regressão:** CI em PR; smoke pós-deploy autorizado; restauração periódica.
+
+## Gates por sprint
+
+Migração só avança com constraints, RLS e cenários negativos. Feature só avança com unitários/componentes, integração de autorização e E2E crítico. Release exige lint/typecheck/test/build, zero segredo, dependências analisadas, migração/restauração ensaiadas, links e documentos revisados.
+
+## Dados e ambientes
+
+Factories geram dados sintéticos determinísticos; nunca copiar produção. IDs A/B testam isolamento. Relógio e provider externo são controlados. Testes de funções usam projeto local/efêmero. Falhas não são ocultadas; testes não podem apenas afirmar `true`.
+
+## Matriz resumida
+
+| Risco | Requisitos | Cobertura mínima |
+|---|---|---|
+| Rascunho/edição alheia | RF-007, RF-010–RF-015 | RLS negativo + integração + E2E |
+| Progresso/conclusão | RF-016–RF-017 | unitário de cálculo + RLS + concorrência |
+| Gabarito/fraude | RF-018–RF-020 | projeção, RLS, função, payload adulterado |
+| Certificação | RF-021–RF-023 | separação de permissão, snapshot/idempotência/revogação |
+| Moderação | RF-024–RF-026 | escopo, ausência de punição automática, auditoria |
+| Privacidade | RF-004–RF-006, RF-027–RF-030 | projeções, retenção, export/delete, log redaction |
+
+Metas de cobertura numérica são PD-019; o gate é cobertura de comportamento/risco, não porcentagem isolada.
