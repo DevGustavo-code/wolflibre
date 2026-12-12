@@ -1,12 +1,14 @@
 # Matriz de autorização
 
+**Sprint 3:** a UI consulta/atualiza apenas perfil/configuração próprios e nunca envia `user_id` ou privilégios. O RPC de consentimento foi revogado de `authenticated` por PD-002. Essas garantias de banco continuam apenas preparadas: migrações/RLS não foram executadas. Avaliação, certificação, emissão, grants, auditoria e moderação permanecem bloqueados; `reports`/`moderation_actions` aguardam PD-020.
+
 **U** = usuário autenticado sobre dados próprios; **P** = proprietário do recurso; **C** = permissão de certificação; **M** = permissão de moderação; **I** = processo interno autenticado/autorizado. Ausência significa negar. Toda decisão é aplicada em RLS/função, nunca apenas na UI.
 
 | Recurso | Operação | Visitante | U | P | C | M | I |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Perfil público | Read | ✓ | ✓ | ✓ | mínimo | mínimo | mínimo |
 | Perfil privado | Read/Update | — | próprio | próprio | — | — | suporte escopado |
-| Conta/consentimento | Read/Delete request | — | próprio | — | — | — | retenção escopada |
+| Conta/consentimento | Read | — | próprio; gravação bloqueada por PD-002 | — | — | — | retenção escopada |
 | Categoria ativa | Read | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Categoria | Create/Update/Delete | — | — | — | — | — | processo governado |
 | Curso Draft/Unpublished | CRUD | — | — | ✓ | somente snapshot submetido | somente caso denunciado | manutenção escopada |

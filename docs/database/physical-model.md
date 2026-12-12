@@ -1,5 +1,11 @@
 # Modelo físico PostgreSQL proposto
 
+## Implementação da Sprint 2
+
+Oito migrações implementam 22 tabelas, 108 constraints nomeadas, 32 índices, 21 funções, 22 triggers e 34 políticas RLS. `reports`/`moderation_actions` continuam propostas por PD-020. O SQL foi validado estaticamente, mas não executado localmente por ausência de Docker; portanto este documento não afirma validação funcional.
+
+Estados confirmados usam enums; taxonomias e limites pendentes permanecem `text`, nullable ou sem API de transição. Publicação/correção/certificação/grants não têm função pública. Todas as tabelas usam `ENABLE` e `FORCE ROW LEVEL SECURITY`.
+
 ## Convenções
 
 - schema `public`; UUID com `gen_random_uuid()`; datas `timestamptz` UTC com `now()`;
@@ -12,7 +18,7 @@
 ## Índices propostos
 
 ```sql
--- Exemplos para a futura Sprint 2; não executados.
+-- Exemplos materializados nas migrações da Sprint 2; ainda não medidos em execução real.
 create unique index profiles_username_key on profiles (lower(username));
 create unique index courses_slug_key on courses (lower(slug));
 create index courses_catalog_idx on courses (published_at desc, id) where status = 'published';

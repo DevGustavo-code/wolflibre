@@ -14,6 +14,10 @@ Cada RF possui descrição completa, ao menos uma regra, um critério e cenário
 | RF-024–RF-026 | RN-065–RN-077 | CA-024–CA-026 | CU-010, CU-012 | CT-039–CT-046 |
 | RF-027–RF-030 | RN-006–RN-009, RN-078–RN-081 | CA-027–CA-030 | CU-011, CU-012 | CT-047–CT-052 |
 
+## Evidência da Sprint 3
+
+RF-002/CA-002 possui implementação e testes isolados de restauração, expiração, eventos, logout, cache e guard. RF-001/CA-001 possui início OAuth/PKCE e callback seguro testados com mock somente na fronteira; CT-001 permanece pendente de Google/Supabase real e PD-001/PD-002. RF-004/CA-004 possui schema/formulário/serviço com projeção explícita, mas CT-005/CT-006 dependem de execução PostgreSQL/RLS. RF-005/RF-006 permanecem bloqueados e não foram apresentados como implementados.
+
 ## Cobertura não funcional
 
 RNF-001–RNF-004 e RNF-021/RNF-023 são cobertos por testes de banco, RLS, integração, segurança e revisão. RNF-005–RNF-007/RNF-022 por componentes, E2E, acessibilidade e desempenho. RNF-008–RNF-020/RNF-024 por CI, carga, instalação limpa, runbooks e revisão de release.

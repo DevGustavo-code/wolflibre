@@ -5,8 +5,8 @@ O roadmap é uma proposta sujeita à aprovação de requisitos; não representa 
 - [x] Fundação técnica, documentação, qualidade e CI.
 - [x] Sprint 1 — Especificação funcional/não funcional, regras, modelos, ameaças, RLS proposta, testes e backlog.
 - [ ] Aprovação das decisões de negócio bloqueadoras da Sprint 1.
-- [ ] Sprint 2 — Banco de dados, migrações locais, constraints, RLS e testes SQL.
-- [ ] Sprint 3 — Autenticação, consentimentos e perfis.
+- [ ] Sprint 2 — Migrações, constraints, RLS e pgTAP implementados; execução real/CI e aprovação das PDs ainda pendentes.
+- [ ] Sprint 3 — Autenticação, sessão e perfil implementados isoladamente; OAuth/DB real e decisões PD-001–PD-003 pendentes; consentimentos bloqueados.
 - [ ] Sprint 4 — Catálogo, detalhes e inscrição gratuita.
 - [ ] Sprint 5 — Estúdio do Criador e ciclo de publicação.
 - [ ] Sprint 6 — Área de aprendizagem, progresso e conclusão.

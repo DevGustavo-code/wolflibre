@@ -2,6 +2,10 @@
 
 Os IDs abaixo são ligados à [rastreabilidade](../requirements/requirements-traceability.md). “Nível” indica a camada principal, sem excluir outras.
 
+Na Sprint 2, CT-006, CT-007, CT-009, CT-011, CT-013, CT-018, CT-022, CT-027, CT-043, CT-045, CT-047, CT-048 e CT-050 possuem asserções de schema/RLS explicitamente rastreadas. Há também testes para revisão incompatível, emissão direta bloqueada e constraints. Estão **preparados, mas não executados** por ausência de Docker. Cenários que exigem publicação, tentativas/correção, certificação ou moderação permanecem pendentes.
+
+Na Sprint 3, CT-002/CT-003 possuem testes isolados de retorno seguro, callback inválido, restauração falha, logout/cache e guard; CT-005 possui teste de componente/schema. CT-001 (OAuth/trigger real), CT-005 no banco e CT-006/CT-007 sob RLS continuam pendentes de ambiente executável/autorizado. Smoke E2E cobre configuração ausente e falha fechada, não login Google.
+
 | ID | Cenário Given/When/Then | Tipo | Nível |
 |---|---|---|---|
 | CT-001 | Dado visitante, quando conclui OAuth válido, então cria/restaura perfil mínimo. | Positivo | Integração/E2E |

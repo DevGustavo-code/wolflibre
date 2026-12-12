@@ -1,6 +1,8 @@
 # Dicionário de dados proposto
 
-Todos os registros usam `created_at timestamptz not null default now()` e, se mutáveis, `updated_at`. `uuid PK default gen_random_uuid()` é omitido da coluna de atributos. Limites exatos de texto/tamanho são PD-016.
+Todos os registros usam `created_at timestamptz not null default now()` e, se mutáveis, `updated_at`. `uuid PK default gen_random_uuid()` é omitido da coluna de atributos. Limites implementados nesta Sprint são defensivos e revisáveis por nova migração após PD-016.
+
+**Estado:** as primeiras 22 entidades da tabela foram implementadas. `reports` e `moderation_actions` permanecem somente propostas por PD-020. Avaliações, certificação, permissões privilegiadas e auditoria existem estruturalmente, mas não possuem APIs de escrita para clientes.
 
 | Entidade | Finalidade e atributos principais | Chaves, constraints e índices | Relações, exclusão, privacidade, RLS e ciclo de vida |
 |---|---|---|---|

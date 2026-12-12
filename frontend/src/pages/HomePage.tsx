@@ -1,5 +1,6 @@
 import { CodeXml, Construction, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { platformConfig } from '@/config/platform.config';
 
 export function HomePage() {
@@ -31,6 +32,17 @@ export function HomePage() {
         >
           {t('repository')} <ExternalLink aria-hidden="true" size={16} />
         </a>
+        <div className="mt-6 flex flex-wrap gap-4 text-sm">
+          <Link className="font-medium text-primary hover:underline" to="/login">
+            {t('navigation.accessAccount')}
+          </Link>
+          <Link className="text-muted-foreground hover:underline" to="/privacy">
+            {t('navigation.privacy')}
+          </Link>
+          <Link className="text-muted-foreground hover:underline" to="/terms">
+            {t('navigation.terms')}
+          </Link>
+        </div>
       </section>
     </main>
   );

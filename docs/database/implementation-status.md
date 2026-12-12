@@ -1,0 +1,41 @@
+# Estado de implementação das Sprints 2–3
+
+Persistência pronta não equivale a requisito funcional concluído. Nenhum RF foi marcado como integralmente implementado.
+
+| Domínio | Tabelas | Requisitos | Estado real | Bloqueio |
+|---|---|---|---|---|
+| Identidade | `profiles`, `user_settings`, `consent_records` | RF-001–RF-005 | UI/sessão/perfil/preferências implementados e testados isoladamente; persistência/RLS não executada; consent RPC bloqueado | OAuth externo e DB real; PD-001/PD-002/PD-003 |
+| Conteúdo | `categories`, `courses`, `course_revisions`, `course_modules`, `lessons`, `lesson_resources` | RF-007–RF-015 | Rascunhos próprios, leitura Published+visible e integridade estrutural | publicação e taxonomia: PD-005/PD-008/PD-016 |
+| Aprendizagem | `enrollments`, `lesson_progress` | RF-009, RF-016, RF-017 | Inscrição/progresso próprios e validação aula–revisão | não há publicação; conclusão: PD-007/PD-008 |
+| Avaliação | cinco tabelas | RF-018–RF-020 | Estrutura/constraints e leitura sem `is_correct`; escrita/tentativas/correção negadas | PD-009 |
+| Certificação | três tabelas | RF-021–RF-023 | Estrutura e integridade; nenhum grant/API de cliente | PD-010–PD-015 |
+| Permissões/auditoria | `permissions`, `user_permissions`, `audit_logs` | RF-026, RF-030 | Catálogo e consulta própria; sem grants ou escrita de auditoria | bootstrap: PD-011 |
+| Moderação | nenhuma | RF-024, RF-025 | Não implementado | PD-020 |
+
+## Métricas estáticas
+
+Oito migrações, 22 tabelas, 108 constraints nomeadas, 32 índices, 21 funções (20 `SECURITY DEFINER`), 22 triggers e 34 políticas RLS. A oitava migração revoga `record_consent` de clientes. São métricas estáticas, não evidência de aplicação PostgreSQL.
+
+Validação estática passou com 53 asserções pgTAP preparadas. Docker/Podman continuam ausentes e não há PostgreSQL respondendo em `127.0.0.1:5432` ou `:54322`; por isso migrações, seed, lint SQL e RLS não foram executados. A página pública de GitHub Actions não pôde ser consultada neste ambiente, e nenhum commit/push foi criado para disparar o workflow. Geração/integração de `database.types.ts` permanece pendente; o Database CI agora prepara um artefato após sucesso real.
+
+## Evidência de identidade
+
+- Implementado/teste isolado: cliente opcional, PKCE, callback inválido, retorno seguro, estados de sessão, logout/cache, guards, schemas, formulários e tema.
+- E2E sem serviço externo: home, login indisponível, rota protegida fechada, termos e privacidade.
+- Pendente de integração: OAuth Google real, trigger Auth, leitura/update de perfil sob RLS e múltiplos usuários.
+- Bloqueado: cadastro público/consentimento (PD-002), perfil público (PD-003) e avatar (PD-004).
+
+## Critérios de aceite da Sprint 3
+
+| Critério | Classificação |
+|---|---|
+| Página inicial/login e execução sem credenciais | Implementado; teste unitário/E2E local |
+| Início OAuth Google | Implementado com SDK e mock de fronteira; configuração externa pendente |
+| Callback PKCE e retorno seguro | Implementado; callback inválido testado; OAuth real pendente |
+| Identificação/restauração/expiração de sessão | Implementado; teste isolado |
+| Perfil próprio e update de campos permitidos | Implementado; componente testado; banco/RLS não executado |
+| Preferências de idioma/tema | Implementado; schema/tema testados; persistência real pendente |
+| Logout e limpeza de cache | Implementado; teste isolado |
+| Proteção contra perfil alheio | RLS/pgTAP preparados; não comprovado dinamicamente |
+| White Label | Preservado em identidade, branding e documentos configuráveis |
+| Termos/consentimento | Interface provisória; gravação deliberadamente bloqueada por PD-002 |

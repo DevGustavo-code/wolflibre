@@ -1,5 +1,11 @@
 # Estratégia de Row Level Security
 
+## Estado implementado
+
+As 22 tabelas físicas possuem `ENABLE/FORCE RLS`. Foram criadas 34 políticas e grants por coluna. `anon` lê somente categorias ativas, perfis públicos e conteúdo Published+visible; `authenticated` soma dados próprios/rascunhos próprios. Avaliações expõem somente colunas sem gabarito. Tentativas, respostas, certificação, certificados e auditoria não têm grants/policies de escrita para clientes. Permissões podem ser consultadas pelo próprio usuário, mas nunca autoatribuídas.
+
+Helpers ficam em `private`, usam `SECURITY DEFINER` apenas para evitar recursão de RLS, `search_path=''`, referências qualificadas, revokes e execução mínima. A segurança foi verificada estaticamente e tem pgTAP preparado; sem execução real, não é considerada comprovada.
+
 ## Princípios
 
 RLS é habilitada e forçada em toda tabela exposta. Políticas são pequenas, por operação, baseadas em `auth.uid()`, propriedade, inscrição, estado e funções de permissão estáveis. Chave publicável é esperada; `service_role` nunca vai ao frontend nem vira atalho genérico. Views usam `security_invoker` quando disponível. Funções privilegiadas fixam `search_path`, validam JWT/escopo e têm grants mínimos.

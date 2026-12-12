@@ -1,10 +1,17 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { supabaseConfiguration } from './configuration';
 
-const url = import.meta.env.VITE_SUPABASE_URL?.trim();
-const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
-
-export const isSupabaseConfigured = Boolean(url && publishableKey);
+export const isSupabaseConfigured = supabaseConfiguration.status === 'configured';
 
 // O cliente é opcional para que a interface inicial funcione sem serviço externo.
 export const supabase: SupabaseClient | null =
-  url && publishableKey ? createClient(url, publishableKey) : null;
+  supabaseConfiguration.status === 'configured'
+    ? createClient(supabaseConfiguration.url, supabaseConfiguration.publishableKey, {
+        auth: {
+          flowType: 'pkce',
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false,
+        },
+      })
+    : null;

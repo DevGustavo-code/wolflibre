@@ -30,3 +30,17 @@ Factories geram dados sintéticos determinísticos; nunca copiar produção. IDs
 | Privacidade | RF-004–RF-006, RF-027–RF-030 | projeções, retenção, export/delete, log redaction |
 
 Metas de cobertura numérica são PD-019; o gate é cobertura de comportamento/risco, não porcentagem isolada.
+
+## Implementação da Sprint 2
+
+Foram preparadas 53 asserções pgTAP em dois arquivos: schema/constraints/grants e autorização com roles/claims distintas. Elas cobrem rascunhos, perfis, ownership, mass assignment, progresso cruzado, revisão incompatível, autoelevação, separação C/M, emissão direta, consentimento bloqueado e auditoria. O workflow `Database CI` executará start, reset, lint e pgTAP sem segredos ou banco remoto.
+
+**Estado:** verificação estática aprovada; pgTAP e migrações não executados localmente por ausência de Docker. Nenhuma segurança RLS é declarada comprovada até o workflow ou uma stack local passar.
+
+## Revalidação local do frontend
+
+Em 12/12/2026, com Node.js 24.24.0 e NPM 11.21.3, passaram `npm ci`, lint, typecheck, 4 testes Vitest, build e verificação Prettier. O smoke Robot Framework foi executado de ponta a ponta contra o preview local com Chromium 158.0.8127.107 e ChromeDriver da mesma versão em modo headless: 1 teste aprovado. Essa validação resolve a limitação local anterior de navegador/driver, mas não altera o estado pendente dos testes PostgreSQL/RLS.
+
+Na Sprint 3, a suíte foi ampliada para configuração Supabase, OAuth/redirect, sessão, guards, perfil, preferências e callback. O CI ganhou validação documental e smoke headless sem credenciais; Database CI gera tipos somente após reset/lint/pgTAP. Login Google real e consultas RLS não pertencem aos testes isolados.
+
+Resultado local final em 12/12/2026: 12 arquivos/26 testes Vitest aprovados e 4/4 cenários Robot Framework aprovados com Chromium/ChromeDriver 158 headless (home, login indisponível, rota protegida fechada e documentos públicos). O build passou com aviso de chunk principal de 757,43 kB minificado; code splitting deve ser avaliado sem mascarar o limite.

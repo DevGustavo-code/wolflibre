@@ -4,6 +4,8 @@ Estimativas preliminares em pontos relativos (1, 2, 3, 5, 8, 13), sujeitas a ref
 
 ## Sprint 2 — Banco, migrações e RLS
 
+**Estado da entrega:** S2-01/S2-03/S2-04 foram implementadas parcialmente para o escopo independente das PDs; S2-02 possui estruturas bloqueadas e deixa denúncias pendentes. Execução SQL/pgTAP aguarda Docker ou o workflow de CI.
+
 | Tarefa | Prioridade | Dependências / requisitos | Critério de aceite | Esforço | Labels |
 |---|---|---|---|---:|---|
 | S2-01 Esquema base: implementar migrações de identidade, conteúdo e aprendizagem do modelo aprovado. | Must | PD-005/008/016; RF-004–017 | constraints/FKs/índices e reset local reproduzível | 13 | `database`,`migration` |

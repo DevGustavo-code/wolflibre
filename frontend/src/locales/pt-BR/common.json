@@ -2,5 +2,23 @@
   "status": "Em desenvolvimento",
   "openSource": "Projeto educacional gratuito e open source",
   "license": "Licenciado sob a GNU AGPL-3.0",
-  "repository": "Acessar código-fonte"
+  "repository": "Acessar código-fonte",
+  "navigation": {
+    "profile": "Perfil",
+    "settings": "Configurações",
+    "signOut": "Sair",
+    "signIn": "Entrar",
+    "accessAccount": "Acessar conta",
+    "privacy": "Privacidade",
+    "terms": "Termos"
+  },
+  "settings": {
+    "title": "Configurações",
+    "language": "Idioma",
+    "theme": "Tema",
+    "system": "Usar preferência do sistema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "save": "Salvar preferências"
+  }
 }

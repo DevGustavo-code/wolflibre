@@ -2,6 +2,8 @@
 
 Somente o responsável/governança competente pode transformar estes itens em Confirmado. Registrar decisão, data, participantes autorizados e documentos impactados; não apagar o histórico.
 
+**Impacto das Sprints 2–3:** PD-008/PD-009/PD-010–PD-015 mantêm publicação material, tentativas/correção, certificação/emissão e bootstrap sem API pública. PD-020 impediu `reports`/`moderation_actions`. PD-001 mantém Google como opt-in; PD-002 mantém cadastro público e registro de consentimento bloqueados; PD-003/PD-004 mantêm perfil privado e avatar sem edição. Nenhuma decisão foi marcada como aprovada.
+
 | ID | Decisão necessária | Recomendação atual | Bloqueia |
 |---|---|---|---|
 | PD-001 | Google exclusivo no MVP? | Simplicidade favorece Google, mas manter caminho futuro magic link por acessibilidade/independência. | Auth Sprint 3 |

@@ -1,5 +1,7 @@
 # Diagrama entidade-relacionamento
 
+O diagrama mantém as 24 entidades-alvo. Na Sprint 2, `REPORTS` e `MODERATION_ACTIONS` (linhas de governança correspondentes) ainda não existem fisicamente por PD-020; as outras 22 foram versionadas, embora operações sensíveis permaneçam bloqueadas.
+
 ```mermaid
 erDiagram
   AUTH_USERS ||--|| PROFILES : has

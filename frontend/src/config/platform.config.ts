@@ -8,6 +8,12 @@ export interface PlatformConfig {
   repositoryUrl: string;
   institutionalLinks: ReadonlyArray<{ label: string; url: string }>;
   contact: { publicUrl: string | null };
+  legalDocuments: {
+    termsUrl: string | null;
+    termsVersion: string | null;
+    privacyUrl: string | null;
+    privacyVersion: string | null;
+  };
   certificate: { issuerName: string | null; logoPath: string | null };
 }
 
@@ -21,5 +27,11 @@ export const platformConfig = {
   repositoryUrl: 'https://github.com/DevGustavo-code/wolflibre',
   institutionalLinks: [],
   contact: { publicUrl: null },
+  legalDocuments: {
+    termsUrl: null,
+    termsVersion: null,
+    privacyUrl: null,
+    privacyVersion: null,
+  },
   certificate: { issuerName: null, logoPath: null },
 } as const satisfies PlatformConfig;

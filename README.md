@@ -5,7 +5,7 @@
 [![Licença: AGPL v3](https://img.shields.io/badge/Licen%C3%A7a-AGPL%20v3-blue.svg)](LICENSE)
 [![Status: em desenvolvimento](https://img.shields.io/badge/status-em%20desenvolvimento-orange)](ROADMAP.md)
 
-WolfLibre é a fundação de uma plataforma educacional gratuita, colaborativa, open source e White Label. Pessoas autenticadas poderão aprender e publicar cursos sem separação obrigatória entre aluno e criador. A fundação técnica e a especificação da Sprint 1 estão documentadas; as funcionalidades de negócio ainda não estão implementadas.
+WolfLibre é a fundação de uma plataforma educacional gratuita, colaborativa, open source e White Label. Pessoas autenticadas poderão aprender e publicar cursos sem separação obrigatória entre aluno e criador. A Sprint 3 implementa o módulo de identidade de forma opt-in; cursos e demais funcionalidades de negócio ainda não estão implementados.
 
 ## Objetivos e diferenciais
 
@@ -23,6 +23,7 @@ Frontend React/TypeScript strict com Vite, Tailwind CSS, shadcn/ui, React Router
 
 - Node.js 24 LTS e NPM (veja `.nvmrc`);
 - Python 3.12+ apenas para testes E2E;
+- Chromium/Chrome e ChromeDriver com versões compatíveis para o smoke E2E;
 - projeto Supabase opcional nesta fase.
 
 ## Instalação e execução
@@ -36,6 +37,8 @@ npm run dev
 
 As variáveis podem permanecer vazias para a página provisória. Variáveis `VITE_` são públicas no bundle.
 
+Para preparar autenticação, siga [Supabase](docs/deployment/supabase-setup.md) e [Google OAuth](docs/deployment/google-oauth-setup.md). Mantenha `VITE_GOOGLE_AUTH_ENABLED=false` até aprovação/configuração dos documentos e redirects da instalação. Não coloque Client Secret no frontend.
+
 ## Validação
 
 ```bash
@@ -46,7 +49,7 @@ npm test
 npm run build
 ```
 
-Para o smoke E2E, crie um ambiente virtual, instale `tests/requirements.txt`, execute `npm run build && npm run preview` e, em outro terminal, execute `robot ../tests/e2e/suites` a partir de `frontend/`.
+Para o smoke E2E, crie um ambiente virtual na raiz e instale `tests/requirements.txt`. Execute `npm run build && npm run preview` em `frontend/` e, em outro terminal na raiz, execute `.venv/bin/robot tests/e2e/suites`. O teste foi validado com Chromium/ChromeDriver 158 em modo headless.
 
 ## White Label
 
@@ -56,4 +59,16 @@ Personalize `frontend/src/config/platform.config.ts`, `features.config.ts`, `sty
 
 Leia [CONTRIBUTING.md](CONTRIBUTING.md), o [ROADMAP.md](ROADMAP.md) e o [Código de Conduta](CODE_OF_CONDUCT.md). Vulnerabilidades seguem [SECURITY.md](SECURITY.md). O projeto é licenciado sob a [GNU AGPL-3.0](LICENSE).
 
-**Status:** Sprint 1 especificada; autenticação, banco de negócio, cursos, avaliações, certificados e moderação ainda não estão implementados. A próxima etapa proposta é a Sprint 2: migrações locais, constraints, RLS e testes de banco após aprovação das decisões bloqueadoras.
+## Banco local
+
+A Sprint 2 adicionou migrações, seed sintético e testes pgTAP. Em ambiente descartável com Docker:
+
+```bash
+frontend/node_modules/.bin/supabase start --workdir .
+frontend/node_modules/.bin/supabase db reset --workdir .
+frontend/node_modules/.bin/supabase test db supabase/tests/database --workdir .
+```
+
+Nenhum projeto remoto é necessário. Consulte [migrações e validação](docs/database/migrations-and-validation.md).
+
+**Status:** autenticação/sessão/perfil estão implementados e validados isoladamente, mas login Google real e operações de perfil no banco não foram homologados. Migrações/RLS ainda aguardam execução no Database CI ou stack descartável. Cadastro público e consentimentos permanecem bloqueados pelas decisões PD-001/PD-002/PD-003.

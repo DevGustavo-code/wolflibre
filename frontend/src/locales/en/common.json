@@ -2,5 +2,23 @@
   "status": "Under development",
   "openSource": "Free and open-source educational project",
   "license": "Licensed under GNU AGPL-3.0",
-  "repository": "View source code"
+  "repository": "View source code",
+  "navigation": {
+    "profile": "Profile",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "signIn": "Sign in",
+    "accessAccount": "Access account",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "system": "Use system preference",
+    "light": "Light",
+    "dark": "Dark",
+    "save": "Save preferences"
+  }
 }

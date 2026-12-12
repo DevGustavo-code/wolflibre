@@ -31,3 +31,11 @@ Publicação de spam, plágio, engenharia social, denúncias coordenadas, tentat
 ## Riscos residuais
 
 Serviços gratuitos podem limitar logs, backup e proteção avançada; conteúdo externo pode rastrear e desaparecer; identidade Google cria dependência e barreira de acesso; responsáveis humanos podem abusar de permissões. Esses riscos exigem monitoramento, exportação, separação de deveres e decisões PD-001/PD-011/PD-014.
+
+## Controles materializados na Sprint 2
+
+RLS/ownership, grants por coluna, `FORCE RLS`, constraints entre revisão/aula/inscrição, separação do gabarito, ausência de `is_admin`, helpers com `search_path` vazio, estruturas privilegiadas sem API cliente e logs append-only por grants. Os testes negativos foram escritos, mas aguardam execução em Docker/CI; estes controles ainda precisam de comprovação dinâmica.
+
+## Controles materializados na Sprint 3
+
+Cliente PKCE oficial, callback sem detecção implícita de tokens, retorno interno normalizado, feature flag fechada, estados sem configuração, limpeza de cache no logout/troca de usuário, schemas explícitos e updates sem identificador/campos privilegiados. A auditoria identificou 20 funções `SECURITY DEFINER` e bloqueou `record_consent` por PD-002. Testes isolados cobrem esses controles de frontend; OAuth real, CSP final e RLS continuam riscos não homologados.
