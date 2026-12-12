@@ -71,4 +71,4 @@ frontend/node_modules/.bin/supabase test db supabase/tests/database --workdir .
 
 Nenhum projeto remoto é necessário. Consulte [migrações e validação](docs/database/migrations-and-validation.md).
 
-**Status:** Google e e-mail/senha, confirmação/reenvio, recuperação, sessão, perfil privado/opt-in e avatar por iniciais estão implementados e validados isoladamente. Login real, entrega SMTP e operações de perfil/RLS não foram homologados. Migrações ainda aguardam execução em stack descartável/CI; cadastro público permanece fechado até a configuração jurídica e operacional de cada instalação.
+**Status:** identidade está implementada e validada isoladamente. A interface da Sprint 4 prepara catálogo, detalhes, inscrição gratuita e “Meus cursos” com TanStack Query, lazy loading e estado seguro, mas `VITE_COURSE_CATALOG_ENABLED` permanece falso: o Database CI aplica/linta as migrações, porém ainda falha no pgTAP e não gera os tipos. Não habilite integração real até corrigir e validar o banco.

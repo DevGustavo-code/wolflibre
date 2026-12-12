@@ -69,6 +69,11 @@ set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
 select extensions.is((select count(*)::integer from public.courses), 2, 'CT-013: owner sees own draft and public course');
 select extensions.is((select count(*)::integer from public.enrollments), 1, 'CT-022/CT-047: Alice sees only her enrollment');
+select extensions.throws_ok(
+  $$insert into public.enrollments (user_id, course_id, course_revision_id)
+    values ('00000000-0000-4000-8000-000000000001', '20000000-0000-4000-8000-000000000002', '21000000-0000-4000-8000-000000000002')$$,
+  '23505', null, 'CT-012: duplicate enrollment is rejected by database uniqueness'
+);
 select extensions.is((select count(*)::integer from public.user_private_profiles), 1, 'PD-003: Alice sees only her private profile');
 select extensions.is_empty(
   $$update public.user_private_profiles set phone = '+15555550999'

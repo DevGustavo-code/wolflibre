@@ -5,8 +5,8 @@ As rotas de identidade abaixo foram implementadas na Sprint 3; as demais continu
 | Rota | Finalidade / componente | Acesso e dependências | Loading / vazio / erro / sem autorização |
 |---|---|---|---|
 | `/` | apresentação e destaques / `HomePage` | público, catálogo | skeleton; convite; retry; n/a |
-| `/courses` | busca/filtros / `CourseCatalogPage` | público, query paginada | cards skeleton; sem resultados; retry; n/a |
-| `/courses/:slug` | detalhe / `CourseDetailsPage` | público se Published; preview separado | skeleton; não encontrado; indisponível; 404 sem vazamento |
+| `/courses` | busca/filtros / `CatalogPage` **implementada e bloqueada por feature flag** | público, Supabase validado, keyset | loading; sem resultados; retry; indisponível sem DB validado |
+| `/courses/:slug` | detalhe / `CourseDetailsPage` **implementada e bloqueada por feature flag** | público se Published+visible | loading; não encontrado; erro; 404 sem vazamento |
 | `/login` | OAuth/termos / `LoginPage` **implementada** | público; Auth opt-in/termos pendentes | progresso; configuração ausente; erro neutro; autenticado volta a destino interno validado |
 | `/register` | cadastro por e-mail / `RegisterPage` **implementada** | público; Auth/SMTP/documentos oficiais | envio; bloqueio seguro; resposta neutra; sem configuração não cadastra |
 | `/forgot-password` | solicitar recuperação / `ForgotPasswordPage` **implementada** | público; Auth/SMTP | envio; n/a; resposta neutra; não enumera conta |
@@ -17,7 +17,7 @@ As rotas de identidade abaixo foram implementadas na Sprint 3; as demais continu
 | `/learn/:courseId/:lessonId` | aula / `LessonPage` | inscrição própria e acesso vigente | skeleton; material vazio; vídeo indisponível; 403/404 neutro |
 | `/profile` | perfil próprio / `ProfilePage` **implementada** | autenticado | loading; campos vazios; erro neutro; login/indisponível |
 | `/users/:username` | perfil público / `PublicProfilePage` | público conforme privacidade | skeleton; sem cursos; 404; 404 neutro |
-| `/my-learning` | cursos pessoais / `MyLearningPage` | autenticado | skeleton; convite ao catálogo; retry; login |
+| `/my-learning` | cursos pessoais / `MyLearningPage` **implementada e bloqueada por feature flag** | autenticado/RLS próprio | loading; convite ao catálogo; retry; login |
 | `/studio` | resumo de autoria / `StudioHomePage` | autenticado/termos | skeleton; onboarding; retry; login/termos |
 | `/studio/courses` | cursos próprios / `StudioCoursesPage` | autenticado | skeleton; criar primeiro; retry; login |
 | `/studio/courses/new` | criação / `CourseCreatePage` | autenticado/termos | carregando categorias; formulário; erro preserva draft; login |

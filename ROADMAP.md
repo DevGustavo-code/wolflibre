@@ -7,7 +7,7 @@ O roadmap é uma proposta sujeita à aprovação de requisitos; não representa 
 - [ ] Aprovação das decisões de negócio bloqueadoras da Sprint 1; PD-001–PD-004 aprovadas, demais permanecem registradas.
 - [ ] Sprint 2 — Migrações, constraints, RLS e pgTAP implementados; execução real/CI e aprovação das PDs ainda pendentes.
 - [ ] Sprint 3 — Google e e-mail/senha, sessão, perfil privado/opt-in e iniciais implementados isoladamente; OAuth/SMTP/DB reais pendentes; cadastro fechado até documentos oficiais.
-- [ ] Sprint 4 — Catálogo, detalhes e inscrição gratuita.
+- [ ] Sprint 4 — UI de catálogo, detalhes, inscrição gratuita e “Meus cursos” implementada; integração bloqueada por pgTAP/tipos do Database CI.
 - [ ] Sprint 5 — Estúdio do Criador e ciclo de publicação.
 - [ ] Sprint 6 — Área de aprendizagem, progresso e conclusão.
 - [ ] Sprint 7 — Avaliações simples e correção confiável.

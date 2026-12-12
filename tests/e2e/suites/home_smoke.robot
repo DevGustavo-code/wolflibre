@@ -42,3 +42,9 @@ Conventional Authentication Routes Fail Closed Safely
     Wait Until Page Contains    Link inválido ou expirado
     Go To    ${BASE_URL}/verify-email
     Wait Until Page Contains    Confirmar e-mail
+
+Catalog Fails Closed Until Database Validation
+    Open WolfLibre
+    Go To    ${BASE_URL}/courses
+    Wait Until Page Contains    Catálogo de cursos
+    Page Should Contain    catálogo está indisponível

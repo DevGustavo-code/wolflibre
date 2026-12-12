@@ -4,6 +4,7 @@ export interface FeaturesConfig {
   passwordAuthentication: boolean;
   publicRegistration: boolean;
   registrationPhoneRequired: boolean;
+  courseCatalog: boolean;
   coursePublishing: boolean;
   assessments: boolean;
   certificates: boolean;
@@ -19,6 +20,8 @@ export const featuresConfig: Readonly<FeaturesConfig> = {
   // Só habilitar após SMTP, documentos e registro confiável do aceite estarem operacionais.
   publicRegistration: import.meta.env.VITE_PUBLIC_REGISTRATION_ENABLED === 'true',
   registrationPhoneRequired: import.meta.env.VITE_REGISTRATION_PHONE_REQUIRED === 'true',
+  // Habilitar somente após migrações, pgTAP e tipos gerados passarem no Database CI.
+  courseCatalog: import.meta.env.VITE_COURSE_CATALOG_ENABLED === 'true',
   coursePublishing: false,
   assessments: false,
   certificates: false,

@@ -10,7 +10,9 @@
     "signIn": "Sign in",
     "accessAccount": "Access account",
     "privacy": "Privacy",
-    "terms": "Terms"
+    "terms": "Terms",
+    "courses": "Courses",
+    "myLearning": "My courses"
   },
   "settings": {
     "title": "Settings",
@@ -20,5 +22,42 @@
     "light": "Light",
     "dark": "Dark",
     "save": "Save preferences"
+  },
+  "catalog": {
+    "title": "Course catalog",
+    "unavailable": "The catalog is unavailable until this installation's database is validated.",
+    "search": "Search titles or descriptions",
+    "category": "Category",
+    "level": "Difficulty",
+    "certification": "Certification",
+    "all": "All",
+    "community": "Community course",
+    "authorizedPending": "Authorized certification (pending)",
+    "clear": "Clear filters",
+    "loading": "Loading courses…",
+    "error": "Courses could not be loaded.",
+    "empty": "No published course matches these filters.",
+    "loadMore": "Load more",
+    "communityCreator": "Community creator",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "notFound": "Course not found",
+    "back": "Back to catalog",
+    "creator": "Creator",
+    "workload": "Estimated workload",
+    "notInformed": "Not informed",
+    "objectives": "Learning objectives",
+    "program": "Course program",
+    "noModules": "No public module is available.",
+    "enroll": "Enroll for free",
+    "enrolled": "Enrollment completed",
+    "signInToEnroll": "Sign in to enroll",
+    "enrollmentError": "Enrollment could not be completed.",
+    "levels": { "beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced" }
+  },
+  "learning": {
+    "title": "My courses",
+    "empty": "You have not enrolled in any course yet.",
+    "error": "Your courses could not be loaded."
   }
 }

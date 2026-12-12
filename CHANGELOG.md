@@ -23,6 +23,8 @@ Todas as mudanças relevantes serão documentadas aqui. O formato segue [Keep a 
 - Decisões PD-001–PD-004 aprovadas e refletidas em requisitos, regras, aceite, autorização e rastreabilidade.
 - Autenticação convencional por Supabase Auth: cadastro, confirmação/reenvio, login, recuperação e redefinição, preservando Google OAuth/PKCE.
 - Migração incremental de dados cadastrais privados, perfil público opt-in, avatar por iniciais e guia SMTP White Label.
+- Catálogo responsivo e internacionalizado, detalhes, inscrição idempotente e “Meus cursos”, protegidos por feature flag até homologação do banco.
+- Lazy loading das rotas de identidade, catálogo, perfil e aprendizagem para reduzir o bundle inicial.
 
 ### Corrigido
 

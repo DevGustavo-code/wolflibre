@@ -1,5 +1,7 @@
 # Estado de implementação das Sprints 2–3
 
+**Bloqueio da Sprint 4:** as execuções públicas Database CI 1 e 2 aplicaram migrações, seed e lint, mas falharam no passo pgTAP; os logs detalhados não estavam acessíveis sem autenticação. A geração de `database.types.ts` foi pulada. O catálogo permanece desabilitado e seus tipos de domínio não são apresentados como tipos gerados do schema.
+
 Persistência pronta não equivale a requisito funcional concluído. Nenhum RF foi marcado como integralmente implementado.
 
 | Domínio | Tabelas | Requisitos | Estado real | Bloqueio |
@@ -16,7 +18,7 @@ Persistência pronta não equivale a requisito funcional concluído. Nenhum RF f
 
 Nove migrações e 23 tabelas. A nona migração adiciona 2 constraints nomeadas, 1 função `SECURITY DEFINER`, 2 triggers e 2 políticas RLS às métricas anteriores, além dos grants/revokes por coluna. Os totais exatos são produzidos pelo validador estático; não constituem evidência de aplicação PostgreSQL.
 
-Validação estática passou com 60 asserções pgTAP preparadas. Docker/Podman continuam ausentes e não há PostgreSQL respondendo em `127.0.0.1:5432` ou `:54322`; por isso migrações, seed, lint SQL e RLS não foram executados. A página pública de GitHub Actions não pôde ser consultada neste ambiente, e nenhum commit/push foi criado para disparar o workflow. Geração/integração de `database.types.ts` permanece pendente; o Database CI agora prepara um artefato após sucesso real.
+Validação estática passou com 61 asserções pgTAP preparadas. Docker/Podman continuam ausentes; as execuções públicas do GitHub Actions confirmaram aplicação/lint das migrações, mas falharam no pgTAP. Os logs detalhados exigiram autenticação e não puderam ser obtidos pela API pública. Geração/integração de `database.types.ts` permanece pendente porque o passo foi pulado após a falha.
 
 ## Evidência de identidade
 

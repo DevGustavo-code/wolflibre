@@ -1,4 +1,4 @@
-import { LogIn, LogOut, Settings, UserRound } from 'lucide-react';
+import { BookOpen, GraduationCap, LogIn, LogOut, Settings, UserRound } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Outlet } from 'react-router-dom';
@@ -21,8 +21,14 @@ export function AppLayout({ children }: PropsWithChildren) {
             {platformConfig.name}
           </Link>
           <div className="flex flex-wrap items-center justify-end gap-3 text-sm">
+            <Link className="inline-flex items-center gap-1 hover:underline" to="/courses">
+              <BookOpen aria-hidden="true" size={16} /> {t('navigation.courses')}
+            </Link>
             {authenticated ? (
               <>
+                <Link className="inline-flex items-center gap-1 hover:underline" to="/my-learning">
+                  <GraduationCap aria-hidden="true" size={16} /> {t('navigation.myLearning')}
+                </Link>
                 <Link className="inline-flex items-center gap-1 hover:underline" to="/profile">
                   <UserRound aria-hidden="true" size={16} /> {t('navigation.profile')}
                 </Link>
