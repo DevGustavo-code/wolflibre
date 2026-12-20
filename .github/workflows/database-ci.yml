@@ -1,0 +1,72 @@
+name: Database CI
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - "supabase/**"
+      - "scripts/validate-database.mjs"
+      - ".github/workflows/database-ci.yml"
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "supabase/**"
+      - "scripts/validate-database.mjs"
+      - ".github/workflows/database-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Validate migration structure
+        run: node scripts/validate-database.mjs
+
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.6.0
+
+      - name: Start isolated Supabase stack
+        run: supabase start --workdir .
+
+      - name: Rebuild database from migrations and seed
+        run: supabase db reset --workdir .
+
+      - name: Lint database schema
+        run: supabase db lint --level error --fail-on error --workdir .
+
+      - name: Run pgTAP database and RLS tests
+        run: supabase test db supabase/tests/database --workdir .
+
+      - name: Generate TypeScript schema types
+        run: |
+          mkdir -p generated
+          supabase gen types typescript --local --schema public --workdir . > generated/database.types.ts
+
+      - name: Upload generated schema types
+        uses: actions/upload-artifact@v4
+        with:
+          name: database-types
+          path: generated/database.types.ts
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Stop isolated Supabase stack
+        if: always()
+        run: supabase stop --no-backup --workdir .

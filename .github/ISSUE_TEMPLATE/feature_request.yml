@@ -1,0 +1,24 @@
+name: Solicitação de funcionalidade
+description: Proponha uma melhoria alinhada aos princípios do projeto
+title: "[Proposta]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: Que necessidade educacional ou técnica deve ser atendida?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: Descreva o resultado desejado, sem presumir regras ainda não aprovadas.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas e impactos
+      description: Considere acessibilidade, segurança, White Label e manutenção.

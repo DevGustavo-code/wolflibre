@@ -1,0 +1,63 @@
+{
+  "status": "Em desenvolvimento",
+  "openSource": "Projeto educacional gratuito e open source",
+  "license": "Licenciado sob a GNU AGPL-3.0",
+  "repository": "Acessar código-fonte",
+  "navigation": {
+    "profile": "Perfil",
+    "settings": "Configurações",
+    "signOut": "Sair",
+    "signIn": "Entrar",
+    "accessAccount": "Acessar conta",
+    "privacy": "Privacidade",
+    "terms": "Termos",
+    "courses": "Cursos",
+    "myLearning": "Meus cursos"
+  },
+  "settings": {
+    "title": "Configurações",
+    "language": "Idioma",
+    "theme": "Tema",
+    "system": "Usar preferência do sistema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "save": "Salvar preferências"
+  },
+  "catalog": {
+    "title": "Catálogo de cursos",
+    "unavailable": "O catálogo está indisponível até a validação do banco desta instalação.",
+    "search": "Pesquisar por título ou descrição",
+    "category": "Categoria",
+    "level": "Dificuldade",
+    "certification": "Certificação",
+    "all": "Todos",
+    "community": "Curso comunitário",
+    "authorizedPending": "Certificação autorizada (pendente)",
+    "clear": "Limpar filtros",
+    "loading": "Carregando cursos…",
+    "error": "Não foi possível carregar os cursos.",
+    "empty": "Nenhum curso publicado corresponde aos filtros.",
+    "loadMore": "Carregar mais",
+    "communityCreator": "Criador da comunidade",
+    "minutes_one": "{{count}} minuto",
+    "minutes_other": "{{count}} minutos",
+    "notFound": "Curso não encontrado",
+    "back": "Voltar ao catálogo",
+    "creator": "Criador",
+    "workload": "Carga estimada",
+    "notInformed": "Não informada",
+    "objectives": "Objetivos de aprendizagem",
+    "program": "Conteúdo programático",
+    "noModules": "Nenhum módulo público disponível.",
+    "enroll": "Inscrever-se gratuitamente",
+    "enrolled": "Inscrição realizada",
+    "signInToEnroll": "Entrar para se inscrever",
+    "enrollmentError": "Não foi possível concluir a inscrição.",
+    "levels": { "beginner": "Iniciante", "intermediate": "Intermediário", "advanced": "Avançado" }
+  },
+  "learning": {
+    "title": "Meus cursos",
+    "empty": "Você ainda não possui cursos inscritos.",
+    "error": "Não foi possível carregar seus cursos."
+  }
+}

@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light;
+  --color-background: oklch(0.985 0.004 210);
+  --color-foreground: oklch(0.22 0.025 230);
+  --color-surface: oklch(1 0 0);
+  --color-primary: oklch(0.42 0.095 215);
+  --color-primary-foreground: oklch(0.98 0.01 210);
+  --color-muted: oklch(0.93 0.012 215);
+  --color-muted-foreground: oklch(0.47 0.025 225);
+  --color-border: oklch(0.88 0.015 215);
+  --radius: 0.75rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-background: oklch(0.18 0.025 230);
+  --color-foreground: oklch(0.94 0.012 210);
+  --color-surface: oklch(0.23 0.025 230);
+  --color-primary: oklch(0.7 0.12 205);
+  --color-primary-foreground: oklch(0.18 0.025 230);
+  --color-muted: oklch(0.3 0.025 225);
+  --color-muted-foreground: oklch(0.75 0.02 215);
+  --color-border: oklch(0.36 0.025 220);
+}
